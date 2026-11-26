@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Oliver Wu — Planet</title>
+  <defs>
+    <radialGradient id="planet" cx="72%" cy="24%" r="78%">
+      <stop stop-color="#deded9"/>
+      <stop offset=".5" stop-color="#a6a6a1"/>
+      <stop offset="1" stop-color="#62635f"/>
+    </radialGradient>
+    <clipPath id="sphere"><circle cx="32" cy="32" r="16"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#efede8"/>
+  <ellipse cx="32" cy="33" rx="28" ry="9" transform="rotate(-25 32 33)" fill="none" stroke="#333531" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="16" fill="url(#planet)" stroke="#4b4d48" stroke-width="1.5"/>
+  <g clip-path="url(#sphere)" fill="none" stroke-linecap="round">
+    <path d="M13 30c10-7 24-5 36-12M16 42c10-7 24-6 37-13" stroke="#deded9" stroke-width="3" opacity=".32"/>
+    <path d="M12 35c11-6 25-4 40-13" stroke="#62635f" stroke-width="2" opacity=".22"/>
+  </g>
+  <g transform="rotate(-25 32 33)" fill="none" stroke-linecap="round">
+    <path d="M4 33a28 9 0 0 0 56 0" stroke="#efede8" stroke-width="6"/>
+    <path d="M4 33a28 9 0 0 0 56 0" stroke="#333531" stroke-width="2.5"/>
+  </g>
+  <path d="M51 7v7M47.5 10.5h7" stroke="#62635f" stroke-width="2" stroke-linecap="round"/>
+</svg>
