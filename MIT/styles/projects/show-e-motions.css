@@ -1239,13 +1239,13 @@
   color: rgba(23, 23, 23, 0.72);
 }
 
-/* One continuous paper stock; slim white breaks behave like journal page breaks. */
+/* Match the chapter fields to the paper beneath the cover. */
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title],
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter,
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter .project-content-blocks,
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter .project-content-block {
-  --show-section-surface: #f3f2ec;
-  background: #f3f2ec !important;
+  --show-section-surface: var(--show-paper);
+  background: var(--show-paper) !important;
 }
 
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title]:not([data-project-section-title="0"]) {
@@ -1550,22 +1550,6 @@
   }
 }
 
-/* Chapter openings read as fresh sheets without reintroducing the former
-   white spacer: white at the top settles into the shared warm paper by the
-   point the chapter title begins. The preceding sheet's edge shadow remains
-   visible over this lighter entry field. */
-.project-sheet.project-sheet[data-project-id="show-e-motions"]
-  .project-chapter-titlebar[data-project-section-title] {
-  --show-section-surface: #f3f2ec;
-  background: linear-gradient(
-    180deg,
-    #fff 0%,
-    #fbfaf7 28%,
-    #f3f2ec 72%,
-    #f3f2ec 100%
-  ) !important;
-}
-
 /* Captions use one quiet academic register: a fine pale rule with a matching
    low-contrast label. Restore that register on the final prototyping plate,
    which previously removed its rule locally. */
@@ -1581,32 +1565,6 @@
   [data-variant="show-test-sequence"] .project-content-copy > span {
   padding-top: 13px;
   border-top: 1px solid rgba(0, 0, 0, 0.46);
-}
-
-/* A longer paper fade gives every chapter a clearer opening field. */
-.project-sheet.project-sheet[data-project-id="show-e-motions"]
-  .project-chapter-titlebar[data-project-section-title] {
-  min-height: 170px;
-  background: linear-gradient(
-    180deg,
-    #fff 0%,
-    #fbfaf7 54%,
-    #f8f7f2 100%
-  ) !important;
-}
-
-/* Continue the same fade through the opening of the chapter copy. This makes
-   the colour transition roughly twice as tall without moving the kicker,
-   title or description from their established positions. */
-.project-sheet.project-sheet[data-project-id="show-e-motions"]
-  .project-chapter-titlebar[data-project-section-title]
-  + .project-chapter {
-  background: linear-gradient(
-    180deg,
-    #f8f7f2 0,
-    #f3f2ec 150px,
-    #f3f2ec 100%
-  ) !important;
 }
 
 /* The continuous rule reads optically darker than small type at the same
