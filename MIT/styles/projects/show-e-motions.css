@@ -1306,17 +1306,30 @@
   border-color: #f3f2ec;
 }
 
-/* A narrow top-edge shadow makes every chapter read as a new sheet of paper. */
+/* Each chapter receives the same soft shadow, including the one below the facts table. */
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title] {
   box-shadow: none;
 }
 
-/* The previous yellow sheet casts into the white break beneath its bottom edge. */
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title]::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42px;
+  background: linear-gradient(
+    to bottom,
+    rgb(23 23 23 / 0.18),
+    rgb(23 23 23 / 0.08) 28%,
+    rgb(23 23 23 / 0.025) 65%,
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+}
+
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter:not(:last-child) {
   position: relative;
   z-index: 1;
   overflow: visible;
-  box-shadow: 0 12px 12px -14px rgba(23, 23, 23, 0.48);
 }
 
 /* The final making plate and the closing reflection share one chapter in the
@@ -1456,9 +1469,12 @@
   display: none !important;
 }
 
-/* Display faces are fully black; serif reading copy sits one level quieter. */
+/* The blue chapter titles lead the hierarchy; smaller display faces stay black. */
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-title-surface {
+  color: var(--show-blue) !important;
+}
+
 .project-sheet.project-sheet[data-project-id="show-e-motions"] :is(
-  .project-chapter-title-surface,
   .project-content-copy h4,
   .project-show-gallery-item figcaption strong,
   .project-show-emotions-triptych strong,
