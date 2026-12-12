@@ -18,8 +18,8 @@ const preferredWorkOrder = [
   "tencent-cloud-gaming",
   "olive-town",
   "cloud-island-device",
-  "spirited-expedition",
   "show-e-motions",
+  "spirited-expedition",
   "the-red-dawn",
   "swrd",
   "florahaven",
@@ -40,8 +40,8 @@ const filterWorkOrders = {
     "tencent-cloud-gaming",
     "olive-town",
     "cloud-island-device",
-    "spirited-expedition",
     "show-e-motions",
+    "spirited-expedition",
     "the-red-dawn",
     "swrd",
     "florahaven",
@@ -57,28 +57,31 @@ const filterWorkOrders = {
     "external-blood-vessel",
     "water-babies",
     "show-e-motions",
-    "the-red-dawn"
+    "the-red-dawn",
+    "swrd",
+    "florahaven"
   ],
   "sound": [
     "sound-design",
     "external-blood-vessel",
     "water-babies",
-    "utopia-2419",
+    "spirited-expedition",
     "swrd",
-    "spirited-expedition"
+    "utopia-2419"
   ],
   "worlds": [
-    "spirited-expedition",
-    "cloud-island-device",
     "gangstar-bite-me",
+    "spirited-expedition",
     "utopia-2419",
     "poka-project-p",
+    "dnf-zhulang-festival",
     "swrd",
-    "animula-nook-ugc",
-    "dnf-zhulang-festival"
+    "cloud-island-device",
+    "animula-nook-ugc"
   ],
   "interfaces": [
     "tencent-cloud-gaming",
+    "animula-nook-ugc",
     "olive-town",
     "florahaven",
     "adaptive-app-market",
