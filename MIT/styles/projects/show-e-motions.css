@@ -12,6 +12,7 @@
   --show-ink: #171717;
   --show-muted: #6d6b68;
   --show-blue: #3158ff;
+  --show-chapter-blue: #2945d0;
   --show-red: #3158ff;
   --show-line: rgba(23, 23, 23, 0.28);
   width: 1280px;
@@ -1002,7 +1003,7 @@
 /* Final hierarchy: the cover title remains dominant; section titles sit below it. */
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-title-surface {
   width: 980px;
-  font-size: 32px;
+  font-size: 36px;
   line-height: 0.98;
 }
 
@@ -1125,10 +1126,12 @@
   background: #f2e8e7 !important;
 }
 
-/* Compact vertical rhythm after reducing the type hierarchy. */
+/* The heading owns the opening space after the facts or preceding content. */
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar {
-  min-height: 170px;
-  padding: 58px 150px 14px;
+  height: auto;
+  min-height: 0;
+  padding: 114px 150px 10px;
+  row-gap: 13px;
 }
 
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter > header {
@@ -1306,30 +1309,15 @@
   border-color: #f3f2ec;
 }
 
-/* Each chapter receives the same soft shadow, including the one below the facts table. */
-.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title] {
-  box-shadow: none;
-}
-
-.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title]::after {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 42px;
-  background: linear-gradient(
-    to bottom,
-    rgb(23 23 23 / 0.18),
-    rgb(23 23 23 / 0.08) 28%,
-    rgb(23 23 23 / 0.025) 65%,
-    transparent
-  );
-  content: "";
-  pointer-events: none;
-}
-
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter:not(:last-child) {
   position: relative;
   z-index: 1;
   overflow: visible;
+}
+
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter:has(+ .project-chapter-titlebar)
+  .project-content-blocks > .project-content-block:last-child {
+  padding-bottom: 0;
 }
 
 /* The final making plate and the closing reflection share one chapter in the
@@ -1469,9 +1457,58 @@
   display: none !important;
 }
 
-/* The blue chapter titles lead the hierarchy; smaller display faces stay black. */
+/* Reserve the darker ink for the chapter title. */
 .project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-title-surface {
+  color: var(--show-chapter-blue) !important;
+}
+
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter-titlebar[data-project-section-title]::before,
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter > header p {
   color: var(--show-blue) !important;
+}
+
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter > header {
+  --show-rule-ink: color-mix(in srgb, var(--show-blue) 78%, transparent);
+  --show-rule-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 18'%3E%3Cg fill='none' stroke='black' stroke-opacity='.82' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 9h10c7 0 10-6 17-6 4 0 6 2 6 5 0 3.5-2.7 5.2-5.5 5.2-2.7 0-4-2-2.8-3.5.6-.8 1.7-1 2.6-.4M12 9c8 0 14 5.8 22 5.8 3.1 0 5.2-1.8 6.6-4.1'/%3E%3Cpath d='M0 9h10c7 0 10-6 17-6 4 0 6 2 6 5 0 3.5-2.7 5.2-5.5 5.2-2.7 0-4-2-2.8-3.5.6-.8 1.7-1 2.6-.4M12 9c8 0 14 5.8 22 5.8 3.1 0 5.2-1.8 6.6-4.1' transform='translate(88 0) scale(-1 1)'/%3E%3Cpath d='M40 9l4-3 4 3-4 3Z' fill='black'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative;
+  background: linear-gradient(
+    to right,
+    var(--show-rule-ink) calc(50% - 44px),
+    transparent calc(50% - 44px) calc(50% + 44px),
+    var(--show-rule-ink) calc(50% + 44px)
+  ) center 8.5px / 100% var(--project-hairline, 1px) no-repeat;
+  padding-top: 22px;
+}
+
+.project-sheet.project-sheet[data-project-id="show-e-motions"] .project-chapter > header::before {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block !important;
+  width: 88px;
+  height: 18px;
+  margin-inline: auto;
+  background: var(--show-blue);
+  mask: var(--show-rule-ornament) center / contain no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+/* Leave the top of the letters clear and let the edge of the ink fade into the paper. */
+.project-sheet[data-project-id="show-e-motions"] .show-editorial-mark {
+  margin-inline: -0.07em;
+  padding-inline: 0.07em;
+  color: inherit;
+  background: linear-gradient(
+    178.5deg,
+    transparent 13%,
+    rgb(99 160 248 / 0.32) 22%,
+    rgb(99 160 248 / 0.44) 27% 77%,
+    rgb(99 160 248 / 0.22) 83%,
+    transparent 90%
+  );
+  border-radius: 0.32em 0.1em 0.24em 0.11em / 30% 16% 28% 18%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .project-sheet.project-sheet[data-project-id="show-e-motions"] :is(
@@ -1485,7 +1522,6 @@
 
 .project-sheet.project-sheet[data-project-id="show-e-motions"] :is(
   .project-introduction > p,
-  .project-chapter > header p,
   .project-content-copy p,
   .project-show-gallery-item figcaption span,
   .project-show-emotions-triptych p,

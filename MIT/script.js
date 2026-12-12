@@ -225,6 +225,17 @@ const projectImageRevision = '20261006-51';
 const projectDesktopCanvasWidth = 1280;
 const localizedTextOriginals = new WeakMap();
 let localizedAttributeOriginals = new WeakMap();
+const showEditorialOriginals = new WeakMap();
+const showEditorialMarks = [
+  ["#projectDetailIntroduction", [
+    ["Heart-rate data", "心率数据"],
+    ["real-time projection mapping", "实时投影映射"],
+    ["an internal signal into a shared visual event", "让内部生理信号成为可共同观看的视觉事件"],
+  ]],
+  ['[data-variant="show-closing-question"] .project-content-copy p', [
+    ["pressure to disclose, perform or be interpreted by others", "被迫披露、表演或被他人解读的压力"],
+  ]],
+];
 
 const pointer = {
   x: viewportWidth * 0.5,
@@ -238,6 +249,17 @@ function clamp(value, minimum, maximum) {
 
 function translatePortfolioTree(root, language = currentLanguage) {
   if (!root || !window.zhCNTranslations) return;
+  const editorialMarks = root.dataset?.projectId === "show-e-motions"
+    ? showEditorialMarks.map(([selector, phrases]) => [
+      root.querySelector(selector),
+      phrases.map(([en, zh]) => language === "zh" ? zh : en),
+    ])
+    : [];
+  // Restore the unsplit text node so existing paragraph translations still match.
+  for (const [element] of editorialMarks) {
+    const original = showEditorialOriginals.get(element);
+    if (original && element.querySelector(":scope > .show-editorial-mark")) element.replaceChildren(original);
+  }
   const normalize = (value) => value.replace(/\s+/g, " ").trim().toLowerCase();
   const projectCopy = root.closest?.(".project-sheet")?.dataset.projectId === "animula-nook-ugc"
     ? window.zhCNAnimulaTranslations : null;
@@ -297,6 +319,28 @@ function translatePortfolioTree(root, language = currentLanguage) {
       element.setAttribute(attribute, language === "zh" ? translateValue(original) : original);
     });
   });
+
+  for (const [element, phrases] of editorialMarks) {
+    if (element?.childNodes.length !== 1 || element.firstChild.nodeType !== Node.TEXT_NODE) continue;
+    const original = element.firstChild;
+    const copy = original.nodeValue;
+    const matches = phrases.map(phrase => ({phrase, start: copy.indexOf(phrase)}))
+      .filter(match => match.start >= 0)
+      .sort((first, second) => first.start - second.start);
+    if (!matches.length) continue;
+    const pieces = [];
+    let cursor = 0;
+    for (const {phrase, start} of matches) {
+      if (start < cursor) continue;
+      const mark = document.createElement("mark");
+      mark.className = "show-editorial-mark";
+      mark.textContent = phrase;
+      pieces.push(copy.slice(cursor, start), mark);
+      cursor = start + phrase.length;
+    }
+    showEditorialOriginals.set(element, original);
+    element.replaceChildren(...pieces, copy.slice(cursor));
+  }
 }
 
 function updateProjectDetailCanvas(projectId = projectSheet?.dataset.projectId || activeProjectId) {
