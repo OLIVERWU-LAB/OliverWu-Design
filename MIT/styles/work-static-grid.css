@@ -1,0 +1,47 @@
+/* Six tracks let two- and three-card rows share the same outer edges. */
+@media (min-width: 1100px) {
+  .case-map[data-work-grid]:is(:not([data-active-filter]), [data-active-filter="all"]) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .case-map[data-work-grid]:is(:not([data-active-filter]), [data-active-filter="all"]) > .case-card {
+    grid-column: span 3;
+    border-right: 1px solid var(--line);
+  }
+
+  .case-map[data-work-grid]:is(:not([data-active-filter]), [data-active-filter="all"]) > [data-work-third] {
+    grid-column: span 2;
+  }
+
+  .case-map[data-work-grid]:is(:not([data-active-filter]), [data-active-filter="all"]) > [data-work-row-end] {
+    border-right: 0;
+  }
+
+  .case-map[data-mit-work-grid][data-active-filter]:not([data-active-filter="all"]) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .case-map[data-mit-work-grid][data-active-filter]:not([data-active-filter="all"]) > .case-card {
+    grid-column: span 3;
+  }
+
+  .case-map[data-mit-work-grid][data-active-filter]:not([data-active-filter="all"]) > [data-mit-filter-third] {
+    grid-column: span 2;
+    border-right: 1px solid var(--line);
+  }
+
+  .case-map[data-mit-work-grid][data-active-filter]:not([data-active-filter="all"]) > [data-mit-odd-last] {
+    border-right: 0;
+  }
+
+  .case-map[data-mit-work-grid][data-active-filter]:not([data-active-filter="all"]) > [data-mit-filter-single] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (621px <= width < 1100px) {
+  .case-map[data-mit-work-grid] > [data-mit-odd-last] {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+}

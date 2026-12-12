@@ -1,4 +1,4 @@
-// Shared by the static Work build and the local cover-motion preview.
+// Shared by the portfolio variants and the local cover-motion preview.
 (() => {
   const intros = {
     "tencent-cloud-gaming": ["Cloud game discovery, launch and device connection for smart cockpits.", "为智能座舱设计云游戏发现、启动与设备连接。"],
@@ -18,6 +18,8 @@
     "cloud-island-device": ["A speculative urban system that uses artificial clouds to clean polluted air.", "用人造云净化城市空气的概念设计。"],
     "swrd": ["An underwater VR meditation pairing music with synchronized sound frequencies.", "将音乐与双频声响融入水下场景的 VR 冥想体验。"],
     "sound-design": ["Seven projects spanning original music, interactive sound and immersive environments.", "七个声音项目，涵盖原创音乐、交互音效与沉浸声场。"],
+    "show-e-motions": ["A wearable interface that turns heart-rate changes into a moving image.", "将心率变化转化为动态影像的可穿戴交互装置。"],
+    "the-red-dawn": ["A speculative installation exploring how online conspiracy manufactures belief.", "以网络阴谋论为切入点，探讨信仰如何被制造的思辨装置。"],
   };
 
   window.setupWorkCardPreviews = ({ cards, projectCardMap, openProject, hoverQuery, reduceMotionQuery }) => {
@@ -30,7 +32,8 @@
     let pointerY = -1;
 
     for (const card of cards) {
-      const copy = intros[card.dataset.projectId];
+      const { previewIntroEn, previewIntroZh, projectId } = card.dataset;
+      const copy = previewIntroEn && previewIntroZh ? [previewIntroEn, previewIntroZh] : intros[projectId];
       const details = card.querySelector(".case-info > .case-details");
       if (!copy || !details) continue;
 
@@ -204,6 +207,18 @@
 
     return {
       close: closeWorkCardPreview,
+      packFilteredRows() {
+        const visible = [...projectCardMap.children].filter(card => card.classList.contains("case-card") && !card.hidden);
+        const odd = visible.length % 2 === 1;
+        const filtered = projectCardMap.dataset.activeFilter !== "all";
+        const last = visible.at(-1);
+        const thirds = new Set(filtered && odd && visible.length >= 3 ? visible.slice(-3) : []);
+        for (const card of projectCardMap.children) {
+          card.toggleAttribute("data-mit-filter-third", thirds.has(card));
+          card.toggleAttribute("data-mit-odd-last", odd && card === last);
+          card.toggleAttribute("data-mit-filter-single", filtered && visible.length === 1 && card === last);
+        }
+      },
       setLanguage(language) {
         const languageIndex = language === "zh" ? 1 : 0;
         for (const [intro, copy] of introElements) intro.textContent = copy[languageIndex];

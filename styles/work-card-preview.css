@@ -1,3 +1,200 @@
+.case-map > .case-card:has(> .work-note) {
+  position: relative;
+  overflow: visible;
+}
+
+.work-note {
+  --clip-position: 30px;
+  --clip-angle: 0deg;
+  --clip-height: clamp(30.5px, calc(1.6667vw + 24px), 48px);
+  --clip-width: calc(var(--clip-height) * 60 / 122);
+  --clip-rise: calc(2.5px + var(--clip-height) * 11.05 / 122);
+  --clip-front-wire: url("data:image/svg+xml,\
+%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 122'%3E\
+%3Cpath d='M40 36V90a12 12 0 0 1-24 0V28a20 20 0 0 1 20-20' fill='none' \
+stroke='black' stroke-width='6.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.work-pin {
+  position: absolute;
+  z-index: 3;
+  top: calc(-1 * var(--clip-rise));
+  width: var(--clip-width);
+  height: var(--clip-height);
+  rotate: var(--clip-angle);
+  /* Keep the pivot at the paper edge, directly under the crown. */
+  transform-origin: 60% var(--clip-rise);
+  pointer-events: none;
+}
+
+.work-pin-left {
+  left: var(--clip-position);
+  translate: -50% 0;
+}
+
+.work-pin::before,
+.work-pin::after,
+.work-pin-shadow {
+  position: absolute;
+  inset: 0;
+  background: var(--clip-ink, #565551);
+  mask: var(--clip-wire) center / contain no-repeat;
+}
+
+.work-pin::before,
+.work-pin::after {
+  content: "";
+}
+
+.work-pin::before {
+  /* Counter the clip's rotation so the rear wire cuts off at the paper edge. */
+  --clip-edge-slope: tan(var(--clip-angle));
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(var(--clip-rise) - var(--clip-width) * .4 * var(--clip-edge-slope)),
+    0 calc(var(--clip-rise) + var(--clip-width) * .6 * var(--clip-edge-slope))
+  );
+  --clip-wire: url("data:image/svg+xml,\
+%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 122'%3E\
+%3Cpath d='M36 8a20 20 0 0 1 20 20v62a26 26 0 0 1-52 0V34' fill='none' \
+stroke='black' stroke-width='6.1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.work-pin::after {
+  /* The inner loop meets the rear loop at the crown, at (36, 8). */
+  --clip-wire: var(--clip-front-wire);
+}
+
+.work-pin-shadow {
+  --clip-wire: var(--clip-front-wire);
+  background: rgb(32 29 27 / .25);
+  translate: 1.2px 1.4px;
+  clip-path: inset(var(--clip-rise) -2px 0);
+}
+
+.case-card[data-project-id="tencent-cloud-gaming"] .work-note {
+  --clip-position: 26px;
+  --clip-angle: -6deg;
+  --clip-ink: #adada8;
+}
+
+.case-card[data-project-id="adaptive-app-market"] .work-note {
+  --clip-position: 37px;
+  --clip-angle: 5deg;
+  --clip-ink: #989792;
+}
+
+.case-card[data-project-id="animula-nook-ugc"] {
+  container: work-ugc-cover / inline-size;
+}
+
+.case-card[data-project-id="animula-nook-ugc"] .work-note {
+  --clip-position: 34px;
+  --clip-angle: 3deg;
+  --clip-ink: #aaa8a1;
+}
+
+/* A tighter crop moves the clip onto the pale label in the cover art. */
+@container work-ugc-cover (max-width: 440px) {
+  .case-card[data-project-id="animula-nook-ugc"] .work-note {
+    --clip-ink: #4b4a47;
+  }
+}
+
+.case-card[data-project-id="start-cloud-gaming-3"] .work-note {
+  --clip-position: 25px;
+  --clip-angle: -4deg;
+  --clip-ink: #94938d;
+}
+
+.case-card[data-project-id="spirited-expedition"] .work-note {
+  --clip-position: 38px;
+  --clip-angle: 6deg;
+  --clip-ink: #4d4d49;
+}
+
+.case-card[data-project-id="gangstar-bite-me"] .work-note {
+  --clip-position: 29px;
+  --clip-angle: -5deg;
+  --clip-ink: #b0afa9;
+}
+
+.case-card[data-project-id="dnf-zhulang-festival"] .work-note {
+  --clip-position: 24px;
+  --clip-angle: 4deg;
+  --clip-ink: #d0cfca;
+}
+
+.case-card[data-project-id="olive-town"] .work-note {
+  --clip-position: 35px;
+  --clip-angle: -6deg;
+  --clip-ink: #a4a39f;
+}
+
+.case-card[data-project-id="external-blood-vessel"] .work-note {
+  --clip-position: 31px;
+  --clip-angle: 6deg;
+  --clip-ink: #979692;
+}
+
+.case-card[data-project-id="visual-editor"] .work-note {
+  --clip-position: 38px;
+  --clip-angle: -3deg;
+  --clip-ink: #4e4d49;
+}
+
+.case-card[data-project-id="florahaven"] .work-note {
+  --clip-position: 25px;
+  --clip-angle: 4deg;
+  --clip-ink: #c7c6c0;
+}
+
+.case-card[data-project-id="poka-project-p"] .work-note {
+  --clip-position: 30px;
+  --clip-angle: -7deg;
+  --clip-ink: #afaea9;
+}
+
+.case-card[data-project-id="water-babies"] .work-note {
+  --clip-position: 36px;
+  --clip-angle: 3deg;
+  --clip-ink: #3c3c38;
+}
+
+.case-card[data-project-id="utopia-2419"] .work-note {
+  --clip-position: 24px;
+  --clip-angle: -2deg;
+  --clip-ink: #93928d;
+}
+
+.case-card[data-project-id="cloud-island-device"] .work-note {
+  --clip-position: 34px;
+  --clip-angle: 5deg;
+  --clip-ink: #55544f;
+}
+
+.case-card[data-project-id="swrd"] .work-note {
+  --clip-position: 27px;
+  --clip-angle: -5deg;
+  --clip-ink: #b3b2ad;
+}
+
+@media (max-width: 620px) {
+  .case-card[data-project-id="swrd"] .work-note {
+    --clip-ink: #494844;
+  }
+}
+
+.case-card[data-project-id="sound-design"] .work-note {
+  --clip-position: 38px;
+  --clip-angle: 4deg;
+  --clip-ink: #969590;
+}
+
 .case-card.is-work-previewing :is(.case-info, .work-cover-underlay) {
   background-color: #fff;
 }
@@ -35,20 +232,27 @@
   }
 }
 
+.work-note .case-info {
+  flex: 1;
+}
+
+.work-note .case-frame {
+  flex: none;
+  z-index: 2;
+}
+
+.work-note .case-info,
 .case-info.work-info-preview {
   display: flex;
   flex-direction: column;
 }
 
+.work-note .case-details,
 .work-info-preview .case-details {
   margin-block-start: auto;
 }
 
-.work-note .case-intro {
-  display: none;
-}
-
-.work-info-preview .case-intro {
+.case-info .case-intro {
   margin: 0 0 12px;
   color: #4b4540;
   font-size: 13px;
@@ -103,7 +307,6 @@
   z-index: -1;
   inset: auto 0 0;
   height: 48px;
-  border-bottom: 1px solid rgb(194 105 72 / .6);
   background: linear-gradient(to top, rgb(240 137 85 / .39), rgb(255 200 183 / .14) 55%, transparent);
   content: "";
   opacity: 0;
@@ -112,6 +315,15 @@
 
 .work-info-preview.is-expanded::before {
   opacity: 1;
+}
+
+.work-info-preview::after {
+  position: absolute;
+  inset: 0 -1px -1px;
+  border: solid var(--line);
+  border-width: 0 1px 1px;
+  content: "";
+  pointer-events: none;
 }
 
 .work-info-preview h3 {
@@ -152,8 +364,16 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body:where(:has(> .work-preview-layer > .work-info-preview)) .dot-field {
+  .dot-field {
     z-index: 9;
+  }
+
+  .site-shell .work-section .work-note .case-info {
+    padding-block-end: 28px;
+  }
+
+  .work-note .case-intro {
+    display: none;
   }
 }
 

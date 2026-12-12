@@ -13,41 +13,45 @@ const projectCards = [...document.querySelectorAll(".case-card[data-category]")]
 const preferredWorkOrder = [
   "external-blood-vessel",
   "water-babies",
-  "show-e-motions",
-  "sound-design",
-  "the-red-dawn",
-  "swrd",
-  "tencent-cloud-gaming",
-  "cloud-island-device",
-  "spirited-expedition",
   "gangstar-bite-me",
-  "utopia-2419",
-  "florahaven",
-  "visual-editor",
+  "sound-design",
+  "tencent-cloud-gaming",
   "olive-town",
+  "cloud-island-device",
+  "swrd",
+  "show-e-motions",
+  "the-red-dawn",
+  "utopia-2419",
+  "visual-editor",
+  "florahaven",
+  "spirited-expedition",
   "poka-project-p",
+  "dnf-zhulang-festival",
   "animula-nook-ugc",
-  "adaptive-app-market"
+  "adaptive-app-market",
+  "start-cloud-gaming-3"
 ];
 const filterWorkOrders = {
   "all": [
     "external-blood-vessel",
     "water-babies",
-    "show-e-motions",
-    "sound-design",
-    "the-red-dawn",
-    "swrd",
-    "tencent-cloud-gaming",
-    "cloud-island-device",
-    "spirited-expedition",
     "gangstar-bite-me",
-    "utopia-2419",
-    "florahaven",
-    "visual-editor",
+    "sound-design",
+    "tencent-cloud-gaming",
     "olive-town",
+    "cloud-island-device",
+    "swrd",
+    "show-e-motions",
+    "the-red-dawn",
+    "utopia-2419",
+    "visual-editor",
+    "florahaven",
+    "spirited-expedition",
     "poka-project-p",
+    "dnf-zhulang-festival",
     "animula-nook-ugc",
-    "adaptive-app-market"
+    "adaptive-app-market",
+    "start-cloud-gaming-3"
   ],
   "embodied": [
     "external-blood-vessel",
@@ -70,14 +74,16 @@ const filterWorkOrders = {
     "utopia-2419",
     "poka-project-p",
     "swrd",
-    "animula-nook-ugc"
+    "animula-nook-ugc",
+    "dnf-zhulang-festival"
   ],
   "interfaces": [
     "tencent-cloud-gaming",
     "olive-town",
     "florahaven",
     "adaptive-app-market",
-    "visual-editor"
+    "visual-editor",
+    "start-cloud-gaming-3"
   ]
 };
 const workCardDescriptors = new Map(projectCards.map((card) => {
@@ -152,6 +158,9 @@ const projectChapters = document.querySelector(".project-chapters");
 const projectChapterElements = [...document.querySelectorAll(".project-chapter")];
 const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const workCardPreview = window.setupWorkCardPreviews?.({
+  cards: detailProjectCards, projectCardMap, openProject, hoverQuery, reduceMotionQuery,
+});
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
@@ -447,6 +456,8 @@ const languageCopy = {
 };
 
 const projectCardChineseCopy = {
+  "dnf-zhulang-festival": { descriptor: "季节性游戏体验", context: "腾讯 · 体验设计", title: "DNF：夏日逐浪节" },
+  "start-cloud-gaming-3": { descriptor: "产品设计", context: "腾讯 · 产品设计与 UI 迭代", title: "START 3.0" },
   "animula-nook-ugc": { descriptor: "游戏 UX 与 UI", context: "腾讯 · 跨端体验与网页原型开发", title: "粒粒的小人国：UGC 大厅 1.0" },
   "utopia-2419": { descriptor: "互动叙事", context: "个人项目 · 互动叙事与 AI 艺术", title: "乌托邦 2419" },
   "spirited-expedition": { descriptor: "游戏体验", context: "腾讯 × 拳头游戏 · 体验与声音设计", title: "英雄联盟手游：灵动探险队" },
@@ -3922,6 +3933,8 @@ function reserveProjectImageGeometry() {
 async function openProject(card, options = {}) {
   if (!projectDetail || !projectSheet || !card) return;
 
+  workCardPreview?.close();
+
   const projectId = card.dataset.projectId;
   card.removeAttribute('data-cover-pending');
   const openSequence = ++projectOpenSequence;
@@ -4497,6 +4510,7 @@ function setLanguage(language) {
   const selectedLanguage = language === "zh" ? "zh" : "en";
   const copy = languageCopy[selectedLanguage];
   currentLanguage = selectedLanguage;
+  workCardPreview?.setLanguage(selectedLanguage);
 
   document.documentElement.lang = selectedLanguage === "zh" ? "zh-CN" : "en";
   document.title = selectedLanguage === "zh"
@@ -4609,6 +4623,7 @@ function setLanguage(language) {
 }
 
 function setWorkFilter(filter) {
+  workCardPreview?.close();
   const selectedFilter = ["embodied", "sound", "worlds", "interfaces"].includes(filter) ? filter : "all";
   if (projectCardMap) projectCardMap.dataset.activeFilter = selectedFilter;
   const selectedOrder = filterWorkOrders[selectedFilter] || preferredWorkOrder;
@@ -4640,6 +4655,7 @@ function setWorkFilter(filter) {
     }
     visibleIndex += 1;
   });
+  workCardPreview?.packFilteredRows();
 }
 
 function rebuildGrain() {
