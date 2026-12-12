@@ -16,7 +16,7 @@ html:has(body.project-open), html:has(dialog[open]) { scroll-snap-type:none; }
 .page-panel-about > .hero { display:flex; flex:1; min-height:0; }
 .page-panel-about .hero-copy { flex:1; min-height:0; }
 .experience-section { display:flex; flex-direction:column; min-height:calc(100svh - var(--outer-gap) - 1px); }
-.experience-section > .experience-grid { flex:1; grid-template-rows:auto auto auto auto; }
+.experience-section > .experience-grid { flex:1; }
 .experience-grid > article { --experience-logo-column:148px; --experience-logo-gap:26px; --experience-label-inset:6px; min-height:auto; justify-content:flex-start; padding:20px 30px; }
 .experience-grid article > span { margin-bottom:12px; color:#686868; }
 .experience-position { position:relative; padding-right:calc(var(--experience-logo-column) + var(--experience-logo-gap)); font-size:clamp(.85rem,1.15vw,1.08rem); line-height:1.45; }
