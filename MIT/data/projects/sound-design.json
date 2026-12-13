@@ -1,14 +1,14 @@
 {
   "id": "sound-design",
-  "title": "Sound Design — Selected Works",
-  "titleZh": "声音设计作品选",
+  "title": "Audio Design — Selected Works",
+  "titleZh": "声音设计与音乐作品选",
   "subtitle": "Music, Interaction and Immersive Sound",
   "subtitleZh": "音乐、交互与沉浸式声音",
   "backgroundColor": "#f5f4f1",
-  "summary": "Seven projects spanning original music, interactive sound systems, immersive environments and illustrated storytelling.",
-  "summaryZh": "七个项目汇集原创音乐、交互声音系统、沉浸式环境与插画叙事。",
-  "body": "Seven projects, one sound practice: composing original scores, mapping gesture and voice into sound, and using music to carry atmosphere, memory and narrative across games, installations and illustrated worlds.",
-  "bodyZh": "七个项目，共同构成一套以声音为核心的实践：创作原创配乐，将手势与声音映射为实时反馈，并通过音乐在游戏、装置与插画世界中承载氛围、记忆与叙事。",
+  "summary": "Eight projects spanning original music, interactive sound systems, immersive environments and illustrated storytelling.",
+  "summaryZh": "八个项目汇集原创音乐、交互声音系统、沉浸式环境与插画叙事。",
+  "body": "Eight projects, one sound practice: composing original scores, mapping gesture and voice into sound, and using music to carry atmosphere, memory and narrative across games, installations and illustrated worlds.",
+  "bodyZh": "八个项目，共同构成一套以声音为核心的实践：创作原创配乐，将手势与声音映射为实时反馈，并通过音乐在游戏、装置与插画世界中承载氛围、记忆与叙事。",
   "company": "Selected Practice",
   "companyLabel": "COLLECTION",
   "year": "2022—2026",
@@ -88,43 +88,13 @@
                 {
                   "title": "Water Babies — Interactive Soundscape",
                   "titleZh": "Water Babies — 交互声景",
-                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2391424677&color=%232affff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
-                }
-              ]
-            },
-            {
-              "projectId": "swrd",
-              "index": "03",
-              "title": "Still Waters Run Deep",
-              "subtitle": "Sound for an Immersive VR Experience",
-              "subtitleZh": "沉浸式 VR 体验的声音设计",
-              "year": "2024",
-              "accent": "#588ce4",
-              "description": "A dual-frequency soundscape centred on 30 Hz and 432 Hz synchronises with an underwater VR environment. Resonance, texture and spatial movement guide attention toward a slower, meditative state.",
-              "descriptionZh": "以 30 Hz 与 432 Hz 为核心的双频声场与水下 VR 环境同步，通过共振、质感与空间运动，引导注意力进入更缓慢、冥想式的状态。",
-              "cover": "assets/projects/swrd/cover-jpg-web.webp",
-              "video": {
-                "provider": "youtube",
-                "id": "MtmEv7KFHcY",
-                "title": "Still Waters Run Deep — Project Demonstration",
-                "titleZh": "Still Waters Run Deep — 项目演示"
-              },
-              "tracks": [
-                {
-                  "title": "432 Hz — Surface Within",
-                  "titleZh": "432 Hz — 水面之内",
-                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2391778497&color=%23588ce4&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
-                },
-                {
-                  "title": "30 Hz — Beneath the Current",
-                  "titleZh": "30 Hz — 潜流之下",
-                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2391778494&color=%23588ce4&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
+                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2391424677&color=%2389c9ec&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
                 }
               ]
             },
             {
               "projectId": "spirited-expedition",
-              "index": "04",
+              "index": "03",
               "title": "Spirited Expedition",
               "subtitle": "Original Music for Wild Rift CN",
               "subtitleZh": "为《英雄联盟手游》中国版创作的原创音乐",
@@ -182,7 +152,216 @@
                   "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2325615494&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
                 }
               ],
-              "index": "05"
+              "index": "04"
+            },
+            {
+              "projectId": "august-fever",
+              "title": "August Fever",
+              "subtitle": "Original Song",
+              "subtitleZh": "个人原创歌曲",
+              "year": "2026",
+              "description": "To my 22-year-old self, and all the things I never learned to let go of.",
+              "descriptionZh": "献给二十二岁的自己，也献给那些我始终没学会放下的事。",
+              "backdrop": {
+                "src": "assets/projects/sound-design/august-fever-backdrop.webp",
+                "width": 1920,
+                "height": 1072,
+                "alt": "A swimmer in a moonlit river beside windblown reeds",
+                "altZh": "月光下的河水、随风摇动的芦苇和游向远处的人"
+              },
+              "tracks": [
+                {
+                  "title": "August Fever",
+                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2456018601&color=%23116ca6&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&show_artwork=false"
+                }
+              ],
+              "lyrics": {
+                "lines": [
+                  {
+                    "at": 1.005,
+                    "text": "I jump in the river so you won't see"
+                  },
+                  {
+                    "at": 6.866,
+                    "text": "Every time I peek at you I feel strained and weak"
+                  },
+                  {
+                    "at": 12.855,
+                    "text": "I'm falling to the deep and that all that I see"
+                  },
+                  {
+                    "at": 18.936,
+                    "text": "Even when you've gone the pain was just the same"
+                  },
+                  {
+                    "at": 26.516,
+                    "text": "My sensitivity is a curse, it seems"
+                  },
+                  {
+                    "at": 31.836,
+                    "text": "Though you don't like me, I still dream"
+                  },
+                  {
+                    "at": 36.946,
+                    "text": "Of spending all my life by your side"
+                  },
+                  {
+                    "at": 41.275,
+                    "text": "But I try to hide"
+                  },
+                  {
+                    "at": 44.236,
+                    "text": "And pretend with false pride"
+                  },
+                  {
+                    "at": 49.024,
+                    "text": "The night, a respite from the world's demands"
+                  },
+                  {
+                    "at": 55.167,
+                    "text": "I find my peace in the pain's familiar hands"
+                  },
+                  {
+                    "at": 61.055,
+                    "text": "The darkness a chasm in the soul so deep"
+                  },
+                  {
+                    "at": 66.851,
+                    "text": "Where pride and shame do endless circuits keep"
+                  },
+                  {
+                    "at": 72.27,
+                    "text": "Have you ever dreamed of a life anew?"
+                  },
+                  {
+                    "at": 78.213,
+                    "text": "Where highs are found in the journey but not the view",
+                    "emphasis": true
+                  },
+                  {
+                    "at": 84.813,
+                    "text": "Numbness, the brink of a fateful fall"
+                  },
+                  {
+                    "at": 90.117,
+                    "text": "I cling to freedom's heady"
+                  },
+                  {
+                    "at": 93.898,
+                    "text": "Dizzying thrall"
+                  },
+                  {
+                    "at": 99.804,
+                    "text": "And reason, too, is my enemy"
+                  },
+                  {
+                    "at": 104.278,
+                    "text": "For though my love for you runs deep"
+                  },
+                  {
+                    "at": 108.358,
+                    "text": "you see"
+                  },
+                  {
+                    "at": 110.419,
+                    "text": "I hide it well and play it cool"
+                  },
+                  {
+                    "at": 114.349,
+                    "text": "Pretending that I don't miss you like a fool"
+                  },
+                  {
+                    "at": 119.537,
+                    "text": "Embrace the pain, for it will pass"
+                  },
+                  {
+                    "at": 123.854,
+                    "text": "We are wanderers, rebels, and misfits at heart"
+                  },
+                  {
+                    "at": 129.988,
+                    "text": "We are fugitives, forever running from the past"
+                  },
+                  {
+                    "at": 137.769,
+                    "text": "We'll never settle, we'll never part"
+                  },
+                  {
+                    "at": 147.228,
+                    "text": "这样无可奈何，春风沉醉的晚上",
+                    "lang": "zh-CN",
+                    "translation": "On nights like this, helpless and drunk on the spring breeze,"
+                  },
+                  {
+                    "at": 150.912,
+                    "text": "我每要在各处乱走",
+                    "lang": "zh-CN",
+                    "translation": "I would wander from place to place"
+                  },
+                  {
+                    "at": 153.68,
+                    "text": "走到天将明的时候",
+                    "lang": "zh-CN",
+                    "translation": "until the sky began to lighten."
+                  },
+                  {
+                    "at": 157.093,
+                    "text": "— Yu Dafu"
+                  },
+                  {
+                    "at": 197.319,
+                    "text": "(Breathing under water)"
+                  }
+                ]
+              },
+              "index": "05",
+              "cover": "assets/projects/sound-design/august-fever-cover.webp",
+              "coverAlt": "August Fever album cover depicting a swimmer in a moonlit river",
+              "coverAltZh": "《August Fever》专辑封面：月光下游向远处的人",
+              "roles": [
+                "Lyrics",
+                "Composition",
+                "Arrangement",
+                "Mixing",
+                "Vocals"
+              ],
+              "rolesZh": [
+                "作词",
+                "作曲",
+                "编曲",
+                "混音",
+                "演唱"
+              ]
+            },
+            {
+              "projectId": "swrd",
+              "index": "06",
+              "title": "Still Waters Run Deep",
+              "subtitle": "Sound for an Immersive VR Experience",
+              "subtitleZh": "沉浸式 VR 体验的声音设计",
+              "year": "2024",
+              "accent": "#588ce4",
+              "description": "A dual-frequency soundscape centred on 30 Hz and 432 Hz synchronises with an underwater VR environment. Resonance, texture and spatial movement guide attention toward a slower, meditative state.",
+              "descriptionZh": "以 30 Hz 与 432 Hz 为核心的双频声场与水下 VR 环境同步，通过共振、质感与空间运动，引导注意力进入更缓慢、冥想式的状态。",
+              "cover": "assets/projects/swrd/cover-jpg-web.webp",
+              "video": {
+                "provider": "youtube",
+                "id": "MtmEv7KFHcY",
+                "title": "Still Waters Run Deep — Project Demonstration",
+                "titleZh": "Still Waters Run Deep — 项目演示"
+              },
+              "tracks": [
+                {
+                  "title": "432 Hz — Surface Within",
+                  "titleZh": "432 Hz — 水面之内",
+                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2391778497&color=%23588ce4&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
+                },
+                {
+                  "title": "30 Hz — Beneath the Current",
+                  "titleZh": "30 Hz — 潜流之下",
+                  "embed": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2391778494&color=%23588ce4&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"
+                }
+              ]
             },
             {
               "projectId": "bridget",
@@ -219,7 +398,7 @@
                   "height": 600
                 }
               ],
-              "index": "06",
+              "index": "07",
               "year": "2023",
               "roles": [
                 "Music Composition",
@@ -234,7 +413,7 @@
             },
             {
               "projectId": "utopia-2419",
-              "index": "07",
+              "index": "08",
               "title": "UTOPIA 2419",
               "subtitle": "An Original Score for Interactive Fiction",
               "subtitleZh": "互动叙事原创配乐",

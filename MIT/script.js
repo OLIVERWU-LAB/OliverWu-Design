@@ -525,7 +525,7 @@ const projectCardChineseCopy = {
   "adaptive-app-market": { descriptor: "跨设备应用市场", context: "腾讯 · 跨端体验与设计系统", title: "应用商店 2.0" },
   "visual-editor": { descriptor: "AI 设计工具", context: "个人项目 · 产品设计与 Vibe Coding", title: "Skill 可视化编辑器" },
   "gangstar-bite-me": { descriptor: "游戏活动 UI", context: "Gameloft × Level Infinite · 体验与界面设计", title: "《孤胆车神：幻影之都》：鳄鱼咬一口！" },
-  "sound-design": { descriptor: "声音设计作品集", context: "精选实践 · 声音设计与音乐制作", title: "声音设计作品选" },
+  "sound-design": { descriptor: "原创音乐与交互声音", context: "精选实践 · 声音设计与音乐制作", title: "声音设计与音乐作品选" },
 };
 
 const projectFallbackCopy = {

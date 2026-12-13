@@ -16,7 +16,7 @@ window.zhCNTranslations = new Map([
   ["Olive Town", "橄榄小镇"],
   ["Skill: Visual Editor", "Skill 可视化编辑器"],
   ["FloraHaven", "花境"],
-  ["Sound Design — Selected Works", "声音设计作品选"],
+  ["Audio Design — Selected Works", "声音设计与音乐作品选"],
   ["External Blood Vessel", "体外血管"],
   ["DNF: Summer Wave Festival", "DNF：夏日逐浪节"],
   ["POKA / PROJECT P", "POKA / P 计划"],

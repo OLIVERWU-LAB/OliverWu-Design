@@ -46,6 +46,112 @@ function soundDesignFigure(item, className) {
   return figure;
 }
 
+const soundDesignLyricPlayers = new WeakMap();
+const soundDesignPlayerOrigin = "https://w.soundcloud.com";
+
+window.addEventListener("message", (event) => {
+  if (event.origin !== soundDesignPlayerOrigin || !event.source) return;
+  const player = soundDesignLyricPlayers.get(event.source);
+  if (!player) return;
+  let data;
+  try {
+    data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+  } catch {
+    return;
+  }
+  if (data?.method === "ready") player.subscribe();
+  if (data?.method === "getPosition") player.update(data.value);
+  if (data?.method === "playProgress" || data?.method === "seek") player.update(data.value?.currentPosition);
+});
+
+function appendSoundDesignLyrics(media, lyrics) {
+  const track = media.querySelector(".project-soundcloud-stack-item");
+  const frame = track?.querySelector("iframe");
+  if (!frame || !lyrics.lines?.length) return;
+  track.querySelector("h5")?.remove();
+
+  const heading = document.createElement("h4");
+  heading.className = "sound-lyrics-heading";
+  setSoundDesignCopy(heading, "Lyrics", "歌词");
+  const viewport = document.createElement("div");
+  viewport.className = "sound-lyrics-viewport";
+  viewport.tabIndex = 0;
+  viewport.setAttribute("role", "region");
+  heading.id = "sound-lyrics-title";
+  viewport.setAttribute("aria-labelledby", heading.id);
+  const list = document.createElement("ol");
+  list.className = "sound-lyrics-lines";
+
+  const lines = lyrics.lines.map((line) => {
+    const row = document.createElement("li");
+    row.lang = line.lang || "en";
+    if (line.emphasis) row.classList.add("sound-lyric-emphasis");
+    row.textContent = line.text;
+    if (line.translation) {
+      const translation = document.createElement("span");
+      translation.lang = "en";
+      translation.className = "sound-lyric-translation";
+      translation.textContent = line.translation;
+      row.append(translation);
+    }
+    list.append(row);
+    return row;
+  });
+  viewport.append(list);
+  const panel = document.createElement("section");
+  panel.className = "sound-lyrics";
+  panel.append(heading, viewport);
+  media.append(panel);
+
+  let manualScrollTimer;
+  function showScrollThumb() {
+    viewport.setAttribute("data-manual-scroll", "");
+    clearTimeout(manualScrollTimer);
+    manualScrollTimer = setTimeout(() => viewport.removeAttribute("data-manual-scroll"), 850);
+  }
+  viewport.addEventListener("wheel", showScrollThumb, { passive: true });
+  viewport.addEventListener("touchmove", showScrollThumb, { passive: true });
+  viewport.addEventListener("keydown", (event) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) showScrollThumb();
+  });
+  viewport.addEventListener("pointerdown", (event) => {
+    if (viewport.getBoundingClientRect().right - event.clientX <= 12) showScrollThumb();
+  }, { passive: true });
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let activeIndex = -1;
+  function update(position) {
+    if (!frame.isConnected || !frame.hasAttribute("src") || !Number.isFinite(position)) return;
+    const nextIndex = lyrics.lines.findLastIndex((line) => line.at * 1000 <= position);
+    if (nextIndex === activeIndex) return;
+    lines[activeIndex]?.removeAttribute("aria-current");
+    activeIndex = nextIndex;
+    const current = lines[activeIndex];
+    current?.setAttribute("aria-current", "true");
+    if (viewport.hasAttribute("data-manual-scroll")) return;
+    const halfway = viewport.clientHeight / 2;
+    viewport.scrollTo({
+      top: current ? current.offsetTop + current.offsetHeight / 2 - halfway : 0,
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+  }
+  frame.addEventListener("load", () => {
+    const source = frame.contentWindow;
+    if (!source || !frame.hasAttribute("src")) return;
+    const send = (method, value) => {
+      source.postMessage(JSON.stringify({ method, value }), soundDesignPlayerOrigin);
+    };
+    function subscribe() {
+      if (!frame.isConnected || !frame.hasAttribute("src")) return;
+      send("addEventListener", "playProgress");
+      send("addEventListener", "seek");
+      send("getPosition", null);
+    }
+    soundDesignLyricPlayers.set(source, { update, subscribe });
+    send("addEventListener", "ready");
+  });
+}
+
 function renderSoundDesignBlock(block) {
   if (block.type !== "sound-showcase") return [];
   const root = document.createElement("section");
@@ -53,6 +159,10 @@ function renderSoundDesignBlock(block) {
   (block.items || []).forEach((item, index) => {
     const article = document.createElement("article");
     article.className = `sound-project sound-project--${item.projectId}`;
+    if (item.backdrop) {
+      const artwork = soundDesignFigure(item.backdrop, "sound-project-backdrop");
+      if (artwork) article.append(artwork);
+    }
     const header = document.createElement("header");
     header.className = "sound-project-header";
     const meta = document.createElement("p");
@@ -171,6 +281,7 @@ function renderSoundDesignBlock(block) {
       const track = item.tracks?.[trackIndex];
       if (track) setSoundDesignCopy(heading, track.title, track.titleZh || track.title);
     });
+    if (item.lyrics) appendSoundDesignLyrics(media, item.lyrics);
     layout.append(context, media);
     article.append(header, layout);
     root.append(article);
