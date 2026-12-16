@@ -393,7 +393,7 @@ const languageCopy = {
     navExperience: "Experience",
     navContact: "Contact",
     heroRole: "Product Design · Experience Design · Audio Design · Game UX · HMI",
-    heroTitle: "<span class=\"hero-title-line\">I build bridges between</span> <span class=\"hero-title-line\">art and tech.</span>",
+    heroTitle: "<span class=\"hero-title-line\">I build bridges</span> <span class=\"hero-title-line\">between art and tech.</span>",
     heroIntro: "Across products, games, and installations, I shape how systems work, feel, and respond through UX, visual design, sound, and code.",
     resumeView: "View Résumé",
     selectedWork: "Selected Work",
@@ -436,7 +436,7 @@ const languageCopy = {
     contactMomentsTitle: "People & moments",
     contactMomentsPending: "Team photographs to come",
     contactMomentPlaceholder: "Photo and date to be added",
-    availability: "I explore how HCI and AI reshape music-making and listening.",
+    availability: "My research interests span music, sound, HCI and AI.",
     footerPractice: "Product / Experience / Sound",
   },
   zh: {
@@ -493,7 +493,7 @@ const languageCopy = {
     contactMomentsTitle: "伙伴与片刻",
     contactMomentsPending: "团队合照待补充",
     contactMomentPlaceholder: "照片与日期待补充",
-    availability: "我研究人机交互与 AI 如何重塑音乐创作与聆听。",
+    availability: "我的研究兴趣包括音乐与声音、人机交互和人工智能。",
     footerPractice: "产品 / 体验 / 声音设计",
   },
 };

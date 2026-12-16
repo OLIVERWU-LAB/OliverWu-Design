@@ -14,7 +14,8 @@ html:has(body.project-open), html:has(dialog[open]) { scroll-snap-type:none; }
 }
 .page-panel-about { scroll-margin-top:var(--outer-gap); display:flex; flex-direction:column; min-height:calc(100svh - 2 * var(--outer-gap)); }
 .page-panel-about > .hero { display:flex; flex:1; min-height:0; }
-.page-panel-about .hero-copy { flex:1; min-height:0; }
+.page-panel-about .hero-copy { flex:1; min-width:0; min-height:0; }
+#heroTitle .hero-title-line { white-space:normal; }
 .experience-section { display:flex; flex-direction:column; min-height:calc(100svh - var(--outer-gap) - 1px); }
 .experience-section > .experience-grid { flex:1; }
 .experience-grid > article { --experience-logo-column:148px; --experience-logo-gap:26px; --experience-label-inset:6px; min-height:auto; justify-content:flex-start; padding:20px 30px; }
@@ -48,8 +49,8 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
 .contact-main > .contact-copy { min-height:0; min-width:0; width:100%; max-width:var(--contact-photo-width); padding:0; border:0; }
 .contact-heading { container-type:inline-size; min-width:0; --contact-title-line:clamp(2.6rem,4.2vw,4.7rem); --contact-title-rows:2; }
 .contact-copy .kicker { margin-bottom:20px; }
-.contact-copy .contact-groups { display:grid; align-content:center; min-height:calc(var(--contact-title-rows) * var(--contact-title-line)); font-size:min(4rem,5.65cqi); line-height:1.12; text-transform:none; }
-.contact-groups span { display:block; font-family:"Monument Extended",Arial,sans-serif; font-weight:400; letter-spacing:-.06em; white-space:nowrap; }
+.contact-copy .contact-groups { display:grid; align-content:center; min-height:calc(var(--contact-title-rows) * var(--contact-title-line)); font-size:min(var(--contact-title-line),5cqi); }
+.contact-groups span { display:block; white-space:nowrap; }
 .contact-availability { width:100%; margin:18px 0 0; font-size:12px; line-height:1.5; color:#666; text-wrap:pretty; }
 .contact-person { justify-self:end; margin-right:12%; }
 .contact-person > img { display:block; width:clamp(160px,17vw,230px); height:clamp(175px,18.5vw,250px); object-fit:cover; }
@@ -148,13 +149,16 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
  .contact-section > .contact-main { grid-template-columns:minmax(0,1fr) 100px; gap:14px; }
  .contact-main > .contact-copy { display:contents; }
  .contact-heading { grid-column:1; grid-row:1; align-self:start; }
- .contact-copy .contact-groups { min-height:clamp(3.5rem,calc(148px - 28cqi),7rem); font-size:clamp(10px,7.4cqi,22px); }
- .contact-groups span { font-family:Arial,sans-serif; font-weight:800; letter-spacing:-.035em; }
+ .contact-copy .contact-groups { min-height:clamp(3.5rem,calc(148px - 28cqi),7rem); font-size:max(10px,5cqi); }
+ .contact-groups span { white-space:normal; }
  .contact-person { grid-column:2; grid-row:1; align-self:end; }
  .contact-person > img { width:100px; height:135px; }
  .contact-availability { grid-column:1 / -1; margin:0; }
  .contact-section > .contact-bottom { grid-template-columns:1fr; }
  .contact-links a { padding:14px 12px; }
+}
+@media(max-width:420px) {
+ .contact-section > .contact-main { grid-template-rows:minmax(clamp(135px,calc(388px - 58vw),201px),auto) auto; }
 }
 /* Short desktop/tablet windows: trim whitespace, not content or text size.
    Very short phone landscapes remain scrollable instead of clipping content. */
