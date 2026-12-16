@@ -15,10 +15,6 @@ html:has(body.project-open), html:has(dialog[open]) { scroll-snap-type:none; }
 .page-panel-about { scroll-margin-top:var(--outer-gap); display:flex; flex-direction:column; min-height:calc(100svh - 2 * var(--outer-gap)); }
 .page-panel-about > .hero { display:flex; flex:1; min-height:0; }
 .page-panel-about .hero-copy { flex:1; min-height:0; }
-.page-panel-about .hero-copy > h1 { z-index:4; }
-@media(min-width:761px) {
- html[lang="en"] .page-panel-about .hero-copy > h1 { font-size:clamp(2rem,4.3vw,5.25rem); }
-}
 .experience-section { display:flex; flex-direction:column; min-height:calc(100svh - var(--outer-gap) - 1px); }
 .experience-section > .experience-grid { flex:1; }
 .experience-grid > article { --experience-logo-column:148px; --experience-logo-gap:26px; --experience-label-inset:6px; min-height:auto; justify-content:flex-start; padding:20px 30px; }
@@ -49,13 +45,13 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
 .contact-panel { display:flex; flex-direction:column; min-height:calc(100svh - var(--outer-gap) - 1px); }
 .contact-panel > .contact-section { --contact-photo-width:660px; display:flex; flex:1; flex-direction:column; gap:28px; min-height:0; padding:36px 44px 30px; border:0; background:linear-gradient(140deg,rgba(255,220,204,.58),rgba(250,250,248,.98) 58%); }
 .contact-section > .contact-main,.contact-section > .contact-bottom { padding:0; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:52px; align-items:center; }
-.contact-section > .contact-main { row-gap:12px; }
-.contact-main > .contact-copy { container-type:inline-size; min-height:0; max-width:var(--contact-photo-width); padding:0; border:0; align-self:end; }
+.contact-main > .contact-copy { min-height:0; min-width:0; width:100%; max-width:var(--contact-photo-width); padding:0; border:0; }
+.contact-heading { container-type:inline-size; min-width:0; --contact-title-line:clamp(2.6rem,4.2vw,4.7rem); --contact-title-rows:2; }
 .contact-copy .kicker { margin-bottom:20px; }
-.contact-copy .contact-groups { font-family:"Monument Extended",Arial,sans-serif; font-size:min(4rem,5.65cqi); line-height:1.12; text-transform:none; }
-.contact-groups span { display:block; white-space:nowrap; }
-.contact-availability { grid-column:1; grid-row:2; align-self:start; width:100%; max-width:var(--contact-photo-width); margin:0; font-size:12px; line-height:1.5; color:#666; text-wrap:pretty; }
-.contact-person { grid-column:2; grid-row:1 / span 2; justify-self:end; margin-right:12%; }
+.contact-copy .contact-groups { display:grid; align-content:center; min-height:calc(var(--contact-title-rows) * var(--contact-title-line)); font-size:min(4rem,5.65cqi); line-height:1.12; text-transform:none; }
+.contact-groups span { display:block; font-family:"Monument Extended",Arial,sans-serif; font-weight:400; letter-spacing:-.06em; white-space:nowrap; }
+.contact-availability { width:100%; margin:18px 0 0; font-size:12px; line-height:1.5; color:#666; text-wrap:pretty; }
+.contact-person { justify-self:end; margin-right:12%; }
 .contact-person > img { display:block; width:clamp(160px,17vw,230px); height:clamp(175px,18.5vw,250px); object-fit:cover; }
 .contact-bottom { flex:1; }
 /* One width owns the frame, caption and controls, including height-limited layouts. */
@@ -126,10 +122,14 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
  .page-panel-about .hero-copy { display:flex; flex-direction:column; padding:28px 18px calc(var(--hero-landing-space, 300px) + 12px); }
  .page-panel-about .hero-copy > .kicker,.page-panel-about .hero-resume { align-self:flex-start; }
  .page-panel-about .hero-copy > .hero-intro { width:100%; max-width:640px; text-wrap:pretty; }
- .page-panel-about .hero-copy > .kicker,.page-panel-about .hero-copy > .hero-intro,.page-panel-about .hero-resume { position:relative; z-index:4; }
+ .page-panel-about .hero-copy > .kicker,.page-panel-about .hero-copy > h1,.page-panel-about .hero-copy > .hero-intro,.page-panel-about .hero-resume { position:relative; z-index:4; }
  .page-panel-about .artifact-playground { position:absolute; inset:0; width:auto; height:auto; margin:0; }
 }
+@media(max-width:1320px) {
+ .contact-heading { --contact-title-rows:3; }
+}
 @media(max-width:760px) {
+ .contact-heading { --contact-title-line:2.4rem; }
  .experience-grid > article { --experience-logo-column:95px; --experience-logo-gap:20px; padding:18px 20px; }
  .experience-grid article p { font-size:12px; }
  .experience-grid .organization-logo { max-height:64px; }
@@ -145,11 +145,14 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
 @media(max-width:520px) {
  .experience-grid > article { --experience-logo-column:64px; --experience-logo-gap:14px; padding-top:16px; padding-bottom:16px; }
  .experience-grid .organization-logo { max-height:52px; }
- .contact-section > .contact-main { position:relative; grid-template-columns:minmax(0,1fr); gap:14px; }
- .contact-person { position:absolute; inset:0 0 auto auto; }
- .contact-person > img { width:44px; height:48px; }
- .contact-copy .kicker { padding-right:56px; }
- .contact-availability { grid-column:1 / -1; }
+ .contact-section > .contact-main { grid-template-columns:minmax(0,1fr) 100px; gap:14px; }
+ .contact-main > .contact-copy { display:contents; }
+ .contact-heading { grid-column:1; grid-row:1; align-self:start; }
+ .contact-copy .contact-groups { min-height:clamp(3.5rem,calc(148px - 28cqi),7rem); font-size:clamp(10px,7.4cqi,22px); }
+ .contact-groups span { font-family:Arial,sans-serif; font-weight:800; letter-spacing:-.035em; }
+ .contact-person { grid-column:2; grid-row:1; align-self:end; }
+ .contact-person > img { width:100px; height:135px; }
+ .contact-availability { grid-column:1 / -1; margin:0; }
  .contact-section > .contact-bottom { grid-template-columns:1fr; }
  .contact-links a { padding:14px 12px; }
 }
@@ -162,6 +165,7 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
  .experience-grid article p { margin-top:8px; }
  .contact-panel > .contact-section { --contact-photo-width:440px; padding-top:24px; padding-bottom:20px; gap:20px; }
  .contact-copy .kicker { margin-bottom:14px; }
+ .contact-availability { margin-top:12px; }
  .contact-person > img { width:160px; height:175px; }
  .contact-panel > .site-footer { min-height:60px; padding-top:12px; padding-bottom:12px; }
 }
