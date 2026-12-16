@@ -395,10 +395,7 @@ const languageCopy = {
     heroRole: "Product Design · Experience Design · Audio Design · Game UX · HMI",
     heroTitle: "<span class=\"hero-title-line\">I design experiences,</span><span class=\"hero-title-line\">end to end.</span>",
     heroIntro: "Across products, games, and installations, I shape how systems work, feel, and respond through UX, visual design, sound, and code.",
-    resume: "Download Résumé",
-    resumePickerTitle: "Download Résumé",
-    resumeEnglish: "English Version",
-    resumeChinese: "Chinese Version",
+    resumeView: "View Résumé",
     selectedWork: "Selected Work",
     filterAll: "All",
     filterEmbodied: "Embodied Interaction",
@@ -456,10 +453,7 @@ const languageCopy = {
     heroRole: "产品设计 · 体验设计 · 声音设计 · 游戏体验 · HMI",
     heroTitle: "<span class=\"hero-title-line\">我设计完整的</span><span class=\"hero-title-line\">端到端体验。</span>",
     heroIntro: "我通过体验设计、视觉、声音与代码，探索产品、游戏和装置如何运作、被感知，并回应人的行动。",
-    resume: "下载简历",
-    resumePickerTitle: "下载简历",
-    resumeEnglish: "英文版",
-    resumeChinese: "中文版",
+    resumeView: "查看简历",
     selectedWork: "精选作品",
     filterAll: "全部",
     filterEmbodied: "具身交互",
@@ -4575,10 +4569,6 @@ function setLanguage(language) {
     const value = copy[element.dataset.i18nHtml];
     if (value) element.innerHTML = value;
   });
-  document.querySelector("[data-resume-close]")?.setAttribute(
-    "aria-label",
-    selectedLanguage === "zh" ? "关闭简历选择" : "Close résumé selector",
-  );
 
   if (languageToggle) {
     languageToggle.dataset.language = selectedLanguage;
@@ -5169,7 +5159,6 @@ function renderPhysicsBodies() {
 
 function updatePhysics(delta) {
   if (!physicsEngine || !window.Matter || !physicsPlayground || document.hidden) return;
-  if (document.getElementById('resumePicker')?.open) return;
   if (document.documentElement.classList.contains('boot-pending')) return;
   if (physicsEngine.plugin.portfolioReducedMotion !== reduceMotionQuery.matches) buildPhysicsWorld();
   if (reduceMotionQuery.matches) return;

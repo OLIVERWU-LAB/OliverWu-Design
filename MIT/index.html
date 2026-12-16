@@ -43,7 +43,6 @@
     <link rel="stylesheet" href="styles/projects/adaptive-app-market-2026.css?v=20261105-124" />
     <link rel="stylesheet" href="styles/projects/sound-design.css?v=20261214-audio-proportional" />
     <link rel="stylesheet" href="styles/projects/water-babies.css?v=20261006-51" />
-    <link rel="stylesheet" href="styles/resume-picker.css?v=20261011-69" />
     <link rel="stylesheet" href="styles/home-sections.css?v=20261213-mit-independent-music" />
     <link rel="stylesheet" href="styles/project-background.css?v=20261010-64" />
     <link rel="stylesheet" href="styles/home-intro.css?v=20261011-81" />
@@ -109,10 +108,10 @@
           <p class="kicker" data-i18n="heroRole">Product Design · Experience Design · Audio Design · Game UX · HMI</p>
           <h1 id="heroTitle" data-i18n-html="heroTitle"><span class="hero-title-line">I design experiences,</span><span class="hero-title-line">end to end.</span></h1>
           <p class="hero-intro" data-i18n="heroIntro">Across products, games, and installations, I shape how systems work, feel, and respond through UX, visual design, sound, and code.</p>
-          <button class="hero-resume" type="button" data-resume-open aria-haspopup="dialog" aria-controls="resumePicker">
-            <span data-i18n="resume">Download Résumé</span>
-            <span aria-hidden="true">PDF ↓</span>
-          </button>
+          <a class="hero-resume" href="assets/media/resumes/OliverWU_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="resumeView">View Résumé</span>
+            <span aria-hidden="true">PDF ↗</span>
+          </a>
           <div class="artifact-playground" id="heroPhysics" aria-label="Interactive design objects">
             <figure class="gravity-object object-portrait">
               <img decoding="async" fetchpriority="high" src="assets/media/designer-portrait-jpg-web.webp" alt="Portrait of Oliver Wu" />
@@ -731,24 +730,6 @@
       </div>
     </div>
 
-    <dialog class="resume-picker" id="resumePicker" aria-labelledby="resumePickerTitle" tabindex="-1">
-      <div class="resume-picker-paper">
-        <div class="resume-picker-surface">
-        <canvas class="resume-picker-noise" aria-hidden="true"></canvas>
-        <h2 id="resumePickerTitle" data-i18n="resumePickerTitle">Download Résumé</h2>
-        <div class="resume-picker-options">
-          <a class="resume-picker-option" href="assets/media/resumes/Oliver-Wu-Resume-English.pdf?v=20261109-140" download="Oliver-Wu-Resume-English.pdf">
-            <span data-i18n="resumeEnglish">English Version</span><span aria-hidden="true">PDF ↓</span>
-          </a>
-          <a class="resume-picker-option" href="assets/media/resumes/Oliver-Wu-Resume-Chinese.pdf?v=20261109-140" download="Oliver-Wu-Resume-Chinese.pdf">
-            <span data-i18n="resumeChinese">Chinese Version</span><span aria-hidden="true">PDF ↓</span>
-          </a>
-        </div>
-        </div>
-        <button class="resume-picker-close" type="button" data-resume-close aria-label="Close résumé selector"><span aria-hidden="true">×</span></button>
-      </div>
-    </dialog>
-
     <!-- Start the lightweight greeting before the larger application scripts. -->
     <script src="scripts/home-intro.js?v=20261012-84"></script>
     <script src="vendor/matter.min.js?v=20261006-51"></script>
@@ -766,13 +747,12 @@
     <script src="scripts/project-background.js?v=20261007-55"></script>
     <script src="scripts/projects/animula-nook-ugc.js?v=20261109-156"></script>
     <script src="scripts/work-card-preview.js?v=20261214-august-fever"></script>
-    <script src="script.js?v=20261215-mit-tail-order-release"></script>
+    <script src="script.js?v=20261216-mit-resume-pdf"></script>
     <script src="scripts/home-section-flow.js?v=20261007-55"></script>
     <script src="scripts/paper-geometry.js?v=20261013-101b"></script>
     <script src="scripts/paper-shadows.js?v=20261013-101"></script>
     <script src="scripts/backdrop-atmosphere.js?v=20261010-65"></script>
     <script src="scripts/grounded-wordmark.js?v=20261007-54"></script>
-    <script src="scripts/resume-picker.js?v=20261006-51"></script>
     <script src="scripts/projects/adaptive-app-market.js?v=20261105-123"></script>
     <script src="scripts/projects/dnf-zhulang-festival.js?v=20261109-175"></script>
     <script src="scripts/projects/start-cloud-gaming-3.js?v=20261119-project-details"></script>
