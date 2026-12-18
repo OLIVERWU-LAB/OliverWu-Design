@@ -109,17 +109,20 @@
       const g=sheet.paperGeometry;if(!g)return null;
       const detail=sheet.classList.contains('project-sheet');
       const rect=detail?sheet.getBoundingClientRect():null;
-      return {sheet,g,detail,left:detail?rect.left-scrollerRect.left:g.pageLeft-shellRect.left-window.scrollX,
-        top:detail?rect.top-scrollerRect.top+scroller.scrollTop:g.pageTop-shellRect.top-window.scrollY-(window.portfolioLockedHomeY || 0)+(g.homePull || 0)};
+      const stage = !detail && sheet.parentElement?.classList.contains('home-arrival-stage') ? sheet.parentElement : null;
+      return {sheet,g,detail,parent:detail?detailContent:stage||shell,
+        left:detail?rect.left-scrollerRect.left:g.pageLeft-shellRect.left-window.scrollX-(stage?.offsetLeft||0),
+        top:detail?rect.top-scrollerRect.top+scroller.scrollTop:g.pageTop-shellRect.top-window.scrollY-(window.portfolioLockedHomeY || 0)+(g.homePull || 0)-(stage?.offsetTop||0)};
     }).filter(Boolean);
-    for(const {sheet,g,detail,left,top} of jobs) {
+    for(const {sheet,g,detail,parent,left,top} of jobs) {
       let record=roots.get(sheet);
       if(!record) {
         const root=document.createElement('div');root.className='paper-contour-shadow';root.setAttribute('aria-hidden','true');
-        (detail?detailContent:shell).prepend(root);record={root,signature:''};roots.set(sheet,record);
+        record={root,signature:''};roots.set(sheet,record);
       }
       const signature=JSON.stringify([g.width,g.height,g.depth,g.seams,g.scale]);
       const {root}=record;
+      if(root.parentElement!==parent)parent.prepend(root);
       if(signature!==record.signature){paint(root,g,sheet);record.signature=signature;}
       // Detail root clips only at the scrollable viewport's horizontal edges
       // and document bottom: shadow never increases the case's scroll height.

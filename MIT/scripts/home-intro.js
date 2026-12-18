@@ -14,7 +14,6 @@
     document.dispatchEvent(new Event('portfolio:home-assets-settled'));
   };
   const shell = document.querySelector('.site-shell');
-  const arrival = shell?.querySelector('.page-panel-about') || shell;
   let finished = !pending;
   root.classList.add('cover-lazy-enabled');
 
@@ -164,6 +163,7 @@
       root.dataset.bootPhase = 'entering';
       root.dataset.bootRevealMs = String(Math.round(performance.now() - started));
       if (reduced.matches) { finish(); return; }
+      const arrival = shell?.querySelector('.home-arrival-stage') || shell?.querySelector('.page-panel-about') || shell;
       const arrived = event => {
         if (event.target === arrival && event.animationName === 'home-arrival') {
           arrival.removeEventListener('animationend', arrived); finish();

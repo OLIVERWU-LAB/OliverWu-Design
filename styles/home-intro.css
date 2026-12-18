@@ -7,7 +7,7 @@ html.boot-pending body, html.boot-entering body { overflow:hidden; }
 html.boot-pending:not(.boot-backdrop-ready) :is(.backdrop-planet,.backdrop-ground) { visibility:hidden; }
 html.boot-pending:not(.boot-backdrop-ready) .backdrop-planet { animation-play-state:paused; }
 /* Never expose later papers through the arriving first viewport. */
-html.boot-entering .site-shell > :not(.page-panel-about) { visibility:hidden; }
+html.boot-entering .site-shell > :not(.home-arrival-stage) { visibility:hidden; }
 html.boot-pending,html.boot-entering { scroll-snap-type:none; scroll-behavior:auto; }
 html.boot-pending .site-shell,
 html.boot-pending .paper-edge-extensions,
@@ -41,14 +41,13 @@ html[lang="zh-CN"] .home-intro p { font-family:"ZaoZiGongFang YuanHei",sans-seri
 .intro-paused .intro-glyph { animation-play-state:paused; }
 html.boot-entering .home-intro-content { animation:intro-away 180ms ease-out both; }
 html.boot-entering .home-intro::before,html.boot-entering .home-intro::after { display:none; }
-/* Move only the first viewport, not the multi-screen portfolio/GPU backing. */
-html.boot-entering .page-panel-about { animation:home-arrival 720ms cubic-bezier(.18,.82,.16,1) both; }
+/* The paper, contour and shadow share one moving ancestor during entry. */
+.home-arrival-stage { position:relative; display:flow-root; }
+html.boot-entering .home-arrival-stage { animation:home-arrival 720ms cubic-bezier(.18,.82,.16,1) both; }
 html.boot-entering .paper-edge-extensions { visibility:hidden; }
-.home-arrival-outline { display:none; }
-html.boot-entering .home-arrival-outline {
-  display:block; position:fixed; inset:0; width:100%; height:100%; z-index:7;
+.home-arrival-outline {
+  display:block; position:absolute; z-index:7;
   pointer-events:none; overflow:visible;
-  animation:home-arrival 720ms cubic-bezier(.18,.82,.16,1) both;
 }
 .home-arrival-outline path { fill:none; stroke:var(--line); stroke-width:1px; vector-effect:non-scaling-stroke; }
 html.boot-entering .language-toggle { animation:language-arrival 600ms 100ms cubic-bezier(.18,.82,.16,1) both; }
@@ -60,5 +59,5 @@ html.boot-entering .language-toggle { animation:language-arrival 600ms 100ms cub
 @media(prefers-reduced-motion:reduce) {
   .intro-glyph { opacity:1; animation:none !important; }
   html.boot-entering .home-intro { animation:none; display:none; }
-  html.boot-entering :is(.page-panel-about,.language-toggle,.home-arrival-outline) { animation:none; }
+  html.boot-entering :is(.home-arrival-stage,.language-toggle) { animation:none; }
 }

@@ -20,14 +20,14 @@
   // Keep document-space path coordinates; compensate the body's origin once
   // per layout pass, never per scroll frame.
   document.body.append(extensionOutline);
-  // A viewport-sized one-shot outline travels WITH the first paper. The long
-  // document SVG stays still/offscreen; do not promote it to a huge GPU layer.
+  // A viewport-sized outline shares the first paper's temporary moving parent.
+  // The long document SVG remains stationary during entry.
   const arrivalOutline = document.createElementNS(NS, "svg");
   arrivalOutline.classList.add("home-arrival-outline");
   arrivalOutline.setAttribute("aria-hidden", "true");
   const arrivalPath = document.createElementNS(NS, "path");
   arrivalOutline.append(arrivalPath);
-  document.documentElement.append(arrivalOutline);
+  let arrivalStage;
   const records = configurations.map(([selector, seams]) => {
     const sheet = document.querySelector(selector);
     if (!sheet) return null;
@@ -96,9 +96,8 @@
       .sort((a, b) => a - b)
       .filter((y, i, all) => !i || y - all[i - 1] > .8);
     const f = n => Math.round(n * 100) / 100;
-    const arrivalTranslation = !detail && sheet.classList.contains('page-panel-about')
-      && document.documentElement.classList.contains('boot-entering')
-      ? new DOMMatrix(getComputedStyle(sheet).transform).m42 : 0;
+    const arrivalTranslation = arrivalStage && sheet.parentElement === arrivalStage
+      ? new DOMMatrix(getComputedStyle(arrivalStage).transform).m42 : 0;
     return {
       width,
       height,
@@ -165,10 +164,10 @@
           extensionSegments.push(`M0 ${y.toFixed(2)} H${window.innerWidth}`);
         });
         // Preserve layout dimensions while handing the bottom boundary to SVG.
+        const sheetBottom = record.sheet.getBoundingClientRect().bottom;
         record.sheet.querySelectorAll('.hero, .case-card, .experience-grid > article').forEach(node => {
           const atBottom = node.getClientRects().length > 0
-            && Math.abs(node.getBoundingClientRect().bottom - geometry.pageTop + window.scrollY
-              + (window.portfolioLockedHomeY || 0) - homePull - h * geometry.scale) < 1.5;
+            && Math.abs(node.getBoundingClientRect().bottom - sheetBottom) < 1.5;
           node.classList.toggle('paper-bottom-edge', atBottom);
         });
       }
@@ -183,7 +182,7 @@
     // A single rail on each side, with its straight segment replaced by the
     // actual notch contour. There is no vertical chord through any cutout.
     homepageGeometry.sort((a,b) => a.pageTop - b.pageTop);
-    if (homepageGeometry.length) {
+    if (arrivalStage && homepageGeometry.length) {
       const g=homepageGeometry[0], parts=[];
       const top=g.pageTop-window.scrollY, bottom=top+g.height*g.scale;
       [top,bottom].forEach(y=>parts.push(`M0 ${y.toFixed(2)} H${window.innerWidth}`));
@@ -195,8 +194,16 @@
         }
         parts.push(path+` V${Math.max(window.innerHeight,bottom).toFixed(2)}`);
       }
+      const stageRect = arrivalStage.getBoundingClientRect();
+      const translation = new DOMMatrix(getComputedStyle(arrivalStage).transform).m42;
+      arrivalOutline.style.left = `${-stageRect.left}px`;
+      arrivalOutline.style.top = `${translation-stageRect.top}px`;
+      arrivalOutline.setAttribute('width', String(window.innerWidth));
+      arrivalOutline.setAttribute('height', String(window.innerHeight));
       arrivalOutline.setAttribute('viewBox',`0 0 ${window.innerWidth} ${window.innerHeight}`);
       arrivalPath.setAttribute('d',parts.join(' '));
+    }
+    if (homepageGeometry.length) {
       for (const side of ['left','right']) {
         const first = homepageGeometry[0];
         const x = side === 'left' ? first.pageLeft : first.pageRight;
@@ -300,8 +307,24 @@
   document.fonts.addEventListener("loadingdone", queue);
   document.addEventListener('portfolio:boot-enter', () => {
     if(frame) cancelAnimationFrame(frame);
+    const sheet = records[0].sheet;
+    arrivalStage = document.createElement('div');
+    arrivalStage.className = 'home-arrival-stage';
+    sheet.before(arrivalStage);
+    arrivalStage.append(sheet, arrivalOutline);
     update();
   }, {once:true});
-  document.addEventListener('portfolio:boot-ready', () => { arrivalOutline.remove(); queue(); }, {once:true});
+  document.addEventListener('portfolio:boot-ready', () => {
+    // Unlocking the document changes its origin. Rebase the permanent outline
+    // before the first visible frame, in the same turn as removing the arrival SVG.
+    if (frame) cancelAnimationFrame(frame);
+    if (arrivalStage) {
+      const sheet = records[0].sheet;
+      arrivalStage.before(sheet);
+      arrivalStage.remove();
+      arrivalStage = null;
+    }
+    update();
+  }, {once:true});
   queue();
 })();
