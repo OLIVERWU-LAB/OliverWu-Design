@@ -20,9 +20,13 @@ html[lang="en"] #heroTitle .hero-title-line { font-size:min(1em,5.65cqi); white-
 .experience-section { display:flex; flex-direction:column; min-height:calc(100svh - var(--outer-gap) - 1px); }
 .experience-section > .experience-grid { flex:1; }
 .experience-grid > article { --experience-logo-column:148px; --experience-logo-gap:26px; --experience-label-inset:6px; min-height:auto; justify-content:flex-start; padding:20px 30px; }
-.experience-grid article > span { margin-bottom:12px; color:#686868; }
+.experience-grid article > span { margin-bottom:12px; }
+.experience-grid article > span,.experience-grid .experience-role-detail { font-weight:400; line-height:normal; letter-spacing:normal; color:#686868; }
 .experience-position { position:relative; padding-right:calc(var(--experience-logo-column) + var(--experience-logo-gap)); font-size:clamp(.85rem,1.15vw,1.08rem); line-height:1.45; }
 .experience-grid .experience-position h3 { margin:0; padding-inline-end:var(--experience-label-inset); font-size:inherit; line-height:inherit; }
+.experience-role-history { display:grid; gap:4px; }
+.experience-role-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; }
+.experience-grid .experience-role-history .experience-role-line { font:inherit; }
 .experience-grid .experience-position .experience-label {
  padding:1px var(--experience-label-inset);
  background:var(--pink);
@@ -51,8 +55,61 @@ html[lang="zh-CN"] .experience-grid .experience-organization { font-weight:400; 
 .contact-copy .kicker { margin-bottom:20px; }
 .contact-copy h2 { font-size:clamp(2.6rem,4.2vw,4.7rem); line-height:1; text-wrap:balance; }
 .contact-availability { max-width:460px; margin:18px 0 0; font-size:12px; line-height:1.5; color:#666; }
-.contact-person { justify-self:end; margin-right:12%; }
-.contact-person > img { display:block; width:clamp(160px,17vw,230px); height:clamp(175px,18.5vw,250px); object-fit:cover; }
+.contact-person {
+ --portrait-pin-size:clamp(21px,2.2vw,32px);
+ --portrait-pin-inset:1px;
+ --portrait-pin-color:var(--accent-hover-orange);
+ --portrait-pin-shade:color-mix(in srgb,var(--portrait-pin-color) 45%,#764d44);
+ position:relative;
+ justify-self:end;
+ margin-right:12%;
+}
+.contact-person > img { display:block; width:clamp(160px,17vw,230px); height:clamp(175px,18.5vw,250px); object-fit:cover; box-shadow:1px 2px 2px #211a1829; }
+.contact-ufo { display:none; }
+@media(min-width:960px) {
+ .contact-heading { position:relative; }
+ .contact-ufo {
+  display:block;
+  position:absolute;
+  bottom:0;
+  left:calc(100% + 52px + clamp(-154px,calc(26px - 12vw),-90px) - clamp(10px,1.25vw,22px));
+  width:auto;
+  /* The visible drawing occupies 417 of the 598 cropped source rows. */
+  height:calc(clamp(76px,9vw,126px) * 402 / 280 * .8 + (83.333% - clamp(5px,.56vw,10px)) / .6973 * .2);
+  mix-blend-mode:multiply;
+  /* Offset the blank pixels beneath the last visible line in the video. */
+  transform:translateY(calc(14.2% - clamp(8px,.83vw,14px)));
+  pointer-events:none;
+ }
+}
+.contact-person::before,
+.contact-person::after {
+ content:"";
+ position:absolute;
+ z-index:1;
+ pointer-events:none;
+}
+.contact-person::before {
+ top:calc(var(--portrait-pin-inset) + var(--portrait-pin-size) * .58);
+ right:calc(var(--portrait-pin-inset) + var(--portrait-pin-size) * .22);
+ width:calc(var(--portrait-pin-size) * 1.1);
+ aspect-ratio:2.1;
+ background:radial-gradient(ellipse at 58% 45%,#3e1e1499 5%,#3e1e1452 38%,transparent 72%);
+ transform:rotate(-31deg);
+ filter:blur(1px);
+}
+.contact-person::after {
+ top:var(--portrait-pin-inset);
+ right:var(--portrait-pin-inset);
+ width:var(--portrait-pin-size);
+ aspect-ratio:1;
+ background:
+  radial-gradient(ellipse,#fff4ede6 5%,color-mix(in srgb,var(--portrait-pin-color) 38%,transparent) 37%,transparent 72%) 93% 10% / 24% 18% no-repeat,
+  radial-gradient(ellipse,color-mix(in srgb,var(--portrait-pin-color) 55%,#fff) 4%,transparent 71%) 17% 65% / 19% 28% no-repeat,
+  radial-gradient(circle closest-side,var(--portrait-pin-color) 12%,color-mix(in srgb,var(--portrait-pin-color) 76%,var(--portrait-pin-shade)) 52%,color-mix(in srgb,var(--portrait-pin-color) 42%,var(--portrait-pin-shade)) 80%,var(--portrait-pin-shade) 95%,transparent 100%) 100% 0 / 62% 62% no-repeat,
+  radial-gradient(ellipse,color-mix(in srgb,var(--portrait-pin-shade) 78%,#764d44) 20%,var(--portrait-pin-shade) 61%,transparent 74%) 56% 59% / 51% 52% no-repeat,
+  radial-gradient(circle closest-side,var(--portrait-pin-color) 16%,color-mix(in srgb,var(--portrait-pin-color) 62%,var(--portrait-pin-shade)) 55%,color-mix(in srgb,var(--portrait-pin-color) 28%,var(--portrait-pin-shade)) 84%,var(--portrait-pin-shade) 96%,transparent 100%) 4% 100% / 77% 77% no-repeat;
+}
 .contact-bottom { flex:1; }
 /* One width owns the frame, caption and controls, including height-limited layouts. */
 .contact-moments { width:100%; max-width:660px; min-width:0; justify-self:start; --moment-duration:650ms; --moment-ease:cubic-bezier(.22,.61,.36,1); }

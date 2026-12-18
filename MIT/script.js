@@ -199,6 +199,16 @@ let physicsVisible = true;
 if (physicsPlayground) {
   new IntersectionObserver(([entry]) => { physicsVisible = entry.isIntersecting; }, { rootMargin: '80px 0px' }).observe(physicsPlayground);
 }
+const contactUfo = document.querySelector('.contact-ufo');
+if (contactUfo && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .65) {
+      contactUfo.play().catch(() => {});
+    } else {
+      contactUfo.pause();
+    }
+  }, { threshold: .65 }).observe(contactUfo);
+}
 let resizeFrame = 0;
 let lastScrollY = window.scrollY;
 let lastScrollTime = performance.now();
@@ -393,7 +403,7 @@ const languageCopy = {
     navExperience: "Experience",
     navContact: "Contact",
     heroRole: "Product Design · Experience Design · Audio Design · Game UX · HMI",
-    heroTitle: "<span class=\"hero-title-line\">I bring art and tech</span> <span class=\"hero-title-line\">together.</span>",
+    heroTitle: "<span class=\"hero-title-line\">Where art meets tech,</span> <span class=\"hero-title-line\">I build bridges.</span>",
     heroIntro: "Across products, games, and installations, I shape how systems work, feel, and respond through UX, visual design, sound, and code.",
     resumeView: "View Résumé",
     selectedWork: "Selected Work",
@@ -409,10 +419,13 @@ const languageCopy = {
     selectedPractice: "Selected Practice",
     practiceEducation: "Practice and education.",
     roleCurrentDates: "Dec 2024—Present",
-    roleCurrent: "<span class=\"experience-label\">Product &amp; UX Design</span> (Audio Design, Part-Time)",
+    roleCurrent: "Product Design",
+    roleCurrentProductDates: "Sep 2026—Present",
+    rolePrevious: "UX Design",
+    rolePreviousDates: "Dec 2024—Sep 2026",
     organizationTencent: "Tencent",
-    roleCurrentAIPlatform: "Since moving from UX to product design in September 2026, I’ve led product planning and workflow design for Tencent IEG’s internal <strong><em>AI-assisted web prototyping platform</em></strong>. The platform lets game teams reuse art assets and style libraries to turn event briefs into working web demos. I design when planners make choices, when AI generates or refines the output, and how internal tools connect via MCP for art refinement and developer handoff. The goal is better prototypes with fewer iterations and lower token use.",
-    roleCurrentGameProjects: "Before the move, my UX work covered games and cross-device products. For <strong><em>Wild Rift</em></strong> in China, I designed interactions, high-fidelity prototypes, and sound for <strong><em>Spirited Expedition</em></strong>, and composed original music for it and <strong><em>Divine Stratagem</em></strong>, the 2026 Lunar New Year event. I worked with Riot Games on an unreleased standalone <strong><em>Teemo</em></strong> roguelike and designed interactions for <strong><em>Island Expedition</em></strong> and <strong><em>Island Card</em></strong> during the <strong><em>Dungeon &amp; Fighter</em></strong> Summer Wave Festival. I helped build <strong><em>Animula Nook</em></strong>’s UGC lobby from the ground up, deployed a web prototype built with AI-assisted coding to test creation, discovery, and sharing, and handed off reusable CSS motion parameters. I independently designed the interactions, UI, and motion for <strong><em>Bite Me!</em></strong>, a permanent mini-game in Gameloft and Level Infinite’s <strong><em>Gangstar Mirage City</em></strong>, and contributed to its sound design. It shipped in Southeast Asia, the Middle East, and Eastern Europe. Throughout my time at Tencent, I’ve also designed sound effects, composed and arranged music, and overseen outsourced audio production alongside my primary roles. Other work includes <strong><em>Little Red Flower</em></strong>, <strong><em>QQ Classic Farm</em></strong> onboarding, an <strong><em>Honor of Kings</em></strong> web campaign, and a <strong><em>Rust Mobile</em></strong> Mid-Autumn event.",
+    roleCurrentAIPlatform: "Following an internal team reorganization, I now lead product planning and workflow design for Tencent IEG’s internal <strong><em>AI-assisted web prototyping platform</em></strong>. The platform lets game teams reuse art assets and style libraries to turn event briefs into working web demos. I design when planners make choices, when AI generates or refines the output, and how internal tools connect via MCP for art refinement and developer handoff. The goal is better prototypes with fewer iterations and lower token use.",
+    roleCurrentGameProjects: "Before the move, my UX work covered games and cross-device products. For <strong><em>Wild Rift</em></strong> in China, I designed interactions, high-fidelity prototypes, and sound for <strong><em>Spirited Expedition</em></strong>, and composed original music for it and <strong><em>Divine Stratagem</em></strong>, the 2026 Lunar New Year event. I worked with Riot Games on an unreleased standalone <strong><em>Teemo</em></strong> roguelike and designed interactions for <strong><em>Island Expedition</em></strong> and <strong><em>Island Card</em></strong> during the <strong><em>Dungeon &amp; Fighter</em></strong> Summer Wave Festival. I helped build <strong><em>Animula Nook</em></strong>’s UGC lobby from the ground up, deployed a web prototype built with AI-assisted coding to test creation, discovery, and sharing, and handed off reusable CSS motion parameters. I independently designed the interactions, UI, and motion for <strong><em>Bite Me!</em></strong>, a permanent mini-game in Gameloft and Level Infinite’s <strong><em>Gangstar Mirage City</em></strong>, and contributed to its sound design. It shipped in Southeast Asia, the Middle East, and Eastern Europe. I took the initiative to handle audio design requests for my department, including sound effects, original music, and oversight of outsourced audio production. Other work includes <strong><em>Little Red Flower</em></strong>, <strong><em>QQ Classic Farm</em></strong> onboarding, an <strong><em>Honor of Kings</em></strong> web campaign, and a <strong><em>Rust Mobile</em></strong> Mid-Autumn event.",
     roleCurrentDescription: "My UX work also included redesigning game discovery, launch, and device connection for the second-generation <strong><em>Tencent In-Car Gaming</em></strong> HMI, supporting partners including Huawei Qiankun. For <strong><em>App Market 2.0</em></strong>, I designed branded stores that bring Tencent MyApp to devices including the Lenovo C700 and ASUS ROG phones, adapting discovery, search, and installation for controllers and touch. For <strong><em>START 3.0</em></strong>, I designed TV pairing and device detection and tested the experience across TV, handheld, mobile, web, and PC.",
     roleCurrentAwards: "At Tencent’s FANTA Game Demo Competition, <strong><em>POKA / Project P</em></strong> won the Project Gold Award and the People’s Choice Award, and I received the Outstanding Individual Award.",
     roleInternDates: "May—Aug 2024",
@@ -420,7 +433,7 @@ const languageCopy = {
     roleIntern: "UX Design Intern",
     roleMusicDates: "2020—Present",
     roleMusic: "Independent Musician",
-    roleMusicDescription: "I compose, arrange, and produce my own music. My audio work also includes sound effects and original scores for games. Projects include <strong><em>League of Legends: Wild Rift</em></strong> in China, <strong><em>Dungeon &amp; Fighter</em></strong>, <strong><em>Gangstar Mirage City</em></strong>, and standalone games developed in collaboration with Riot Games. I also design sound for immersive projects. My sound work for the VR experience <strong><em>Still Waters Run Deep</em></strong> was selected for a programme at the Centre Pompidou in France. Earlier, I collaborated with Xinjiang Television on an original song.",
+    roleMusicDescription: "I compose, arrange, and produce my own music. My audio work also includes sound effects and original scores for games. Projects include <strong><em>Dungeon &amp; Fighter</em></strong>, <strong><em>Gangstar Mirage City</em></strong>, and standalone games developed in collaboration with Riot Games. I also design sound for immersive projects. My sound work for the VR experience <strong><em>Still Waters Run Deep</em></strong> was selected for a programme at the Centre Pompidou in France. Earlier, I collaborated with Xinjiang Television on an original song.",
     degreeMA: "MA Information Experience Design",
     degreeMADescription: "Royal College of Art, London.",
     degreeMARecognition: "World #1 for Art & Design — QS 2026",
@@ -428,7 +441,7 @@ const languageCopy = {
     degreeArchitectureDescription: "Zhengzhou University, China.",
     degreeArchitectureRecognition: "China’s Double First-Class University · Project 211",
     contactKicker: "Let’s make something responsive",
-    contactTitle: "Have a project<br />in mind?",
+    contactTitle: "Please<br />beam me up,<br />Media Lab.",
     contactEmailLabel: "Email",
     contactLinkedInAction: "View profile",
     contactSoundCloudAction: "Listen to my work",
@@ -437,7 +450,7 @@ const languageCopy = {
     contactMomentsTitle: "People & moments",
     contactMomentsPending: "Team photographs to come",
     contactMomentPlaceholder: "Photo and date to be added",
-    availability: "Available for selected collaborations and new opportunities.",
+    availability: "I explore music-making and interactive environments through HCI and AI.",
     footerPractice: "Product / Experience / Sound",
   },
   zh: {
@@ -451,7 +464,7 @@ const languageCopy = {
     navExperience: "履历",
     navContact: "联系",
     heroRole: "产品设计 · 体验设计 · 声音设计 · 游戏体验 · HMI",
-    heroTitle: "<span class=\"hero-title-line\">我连接</span> <span class=\"hero-title-line\">艺术与技术。</span>",
+    heroTitle: "<span class=\"hero-title-line\">在艺术与技术交汇处，</span> <span class=\"hero-title-line\">我搭起桥梁。</span>",
     heroIntro: "我通过体验设计、视觉、声音与代码，探索产品、游戏和装置如何运作、被感知，并回应人的行动。",
     resumeView: "查看简历",
     selectedWork: "精选作品",
@@ -467,10 +480,13 @@ const languageCopy = {
     selectedPractice: "精选实践",
     practiceEducation: "工作与教育背景。",
     roleCurrentDates: "2024 年 12 月—至今",
-    roleCurrent: "<span class=\"experience-label\">产品设计与体验设计</span>（兼任声音设计）",
+    roleCurrent: "产品设计",
+    roleCurrentProductDates: "2026 年 9 月—至今",
+    rolePrevious: "体验设计",
+    rolePreviousDates: "2024 年 12 月—2026 年 9 月",
     organizationTencent: "腾讯",
-    roleCurrentAIPlatform: "2026 年 9 月从体验设计转到产品设计后，我开始负责腾讯 IEG 的<strong>AI 辅助 Web 原型平台</strong>，主导产品规划和工作流设计。平台帮助游戏团队复用美术资产和风格库，把运营策划转成可运行的 Web Demo。我负责设计策划做选择和 AI 生成或优化的时机，并通过 MCP 串联内部工具、美术优化和开发交接，力求用更少的迭代和 Token 消耗做出更好的原型。",
-    roleCurrentGameProjects: "转岗前，我的体验设计工作涵盖游戏和跨端产品。在国服<strong>《英雄联盟手游》</strong>中，我为<strong>「灵动探险队」</strong>设计交互、高保真原型和声音，并为该玩法与 2026 年春节活动<strong>「神机妙算」</strong>创作原创配乐。我与拳头游戏合作探索以<strong>提莫</strong>为核心的未公开独立 Roguelike，并为<strong>《地下城与勇士》「夏日逐浪节」</strong>的<strong>「海岛远征」</strong>和<strong>「海岛卡牌」</strong>设计交互。我从 0 到 1 参与<strong>《粒粒小人国》</strong>UGC 大厅设计，用 AI 辅助编程制作并部署 Web 原型来验证创作、发现和分享，交付了可复用的 CSS 动效参数。我独立负责 Gameloft 与 Level Infinite 合作项目<strong>《孤胆车神：幻影之都》</strong>中常驻小游戏<strong>《鳄鱼咬一口！》（Bite Me!）</strong>的交互、UI 和动效，并参与声音设计；该玩法随游戏在东南亚、中东与东欧上线。在腾讯任职期间，我一直兼任声音设计，负责音效、配乐作曲与编曲，以及外包音频监修。其他项目包括<strong>腾讯公益小红花</strong>、<strong>QQ 经典农场</strong>新手引导、<strong>《王者荣耀》</strong>运营 H5 和<strong>《失控进化》</strong>中秋活动。",
+    roleCurrentAIPlatform: "团队内部调整后，我负责腾讯 IEG 的<strong>AI 辅助 Web 原型平台</strong>，主导产品规划和工作流设计。平台帮助游戏团队复用美术资产和风格库，把运营策划转成可运行的 Web Demo。我负责设计策划做选择和 AI 生成或优化的时机，并通过 MCP 串联内部工具、美术优化和开发交接，力求用更少的迭代和 Token 消耗做出更好的原型。",
+    roleCurrentGameProjects: "转岗前，我的体验设计工作涵盖游戏和跨端产品。在国服<strong>《英雄联盟手游》</strong>中，我为<strong>「灵动探险队」</strong>设计交互、高保真原型和声音，并为该玩法与 2026 年春节活动<strong>「神机妙算」</strong>创作原创配乐。我与拳头游戏合作探索以<strong>提莫</strong>为核心的未公开独立 Roguelike，并为<strong>《地下城与勇士》「夏日逐浪节」</strong>的<strong>「海岛远征」</strong>和<strong>「海岛卡牌」</strong>设计交互。我从 0 到 1 参与<strong>《粒粒小人国》</strong>UGC 大厅设计，用 AI 辅助编程制作并部署 Web 原型来验证创作、发现和分享，交付了可复用的 CSS 动效参数。我独立负责 Gameloft 与 Level Infinite 合作项目<strong>《孤胆车神：幻影之都》</strong>中常驻小游戏<strong>《鳄鱼咬一口！》（Bite Me!）</strong>的交互、UI 和动效，并参与声音设计；该玩法随游戏在东南亚、中东与东欧上线。我主动承担了部门的声音设计需求，包括音效设计、原创配乐和外包音频监修。其他项目包括<strong>腾讯公益小红花</strong>、<strong>QQ 经典农场</strong>新手引导、<strong>《王者荣耀》</strong>运营 H5 和<strong>《失控进化》</strong>中秋活动。",
     roleCurrentDescription: "跨端体验设计方面，我负责第二代<strong>腾讯车载云游戏</strong> HMI 的游戏发现、启动与设备连接，支持华为乾崑等合作项目交付。在<strong>应用商城 2.0</strong>中，我为联想 C700 掌机与华硕 ROG 手机等设备设计接入腾讯应用宝的品牌商城，为手柄和触控分别适配发现、搜索与下载安装流程。我还为 <strong>START 云游戏 3.0</strong> 设计 TV 配对与设备检测，并验证 TV、掌机、手机、Web 和 PC 的体验。",
     roleCurrentAwards: "在腾讯 FANTA 游戏 Demo 竞赛中，我参与的 <strong>POKA / Project P</strong> 斩获项目金奖与最受欢迎奖，我也荣获杰出个人奖。",
     roleInternDates: "2024 年 5—8 月",
@@ -478,7 +494,7 @@ const languageCopy = {
     roleIntern: "体验设计实习生",
     roleMusicDates: "2020 年—至今",
     roleMusic: "独立音乐人",
-    roleMusicDescription: "我独立作曲、编曲和制作个人音乐。我的游戏声音作品涵盖音效与原创配乐，涉及国服<strong>《英雄联盟手游》</strong>、<strong>《地下城与勇士》</strong>、<strong>《孤胆车神：幻影之都》</strong>和与拳头游戏合作的独立游戏项目。我也为沉浸式项目设计声音，其中 VR 作品<strong>《Still Waters Run Deep》</strong>的声音入选法国蓬皮杜中心的项目。早期我也与新疆电视台合作创作过原创歌曲。",
+    roleMusicDescription: "我独立作曲、编曲和制作个人音乐。我的游戏声音作品涵盖音效与原创配乐，涉及<strong>《地下城与勇士》</strong>、<strong>《孤胆车神：幻影之都》</strong>和与拳头游戏合作的独立游戏项目。我也为沉浸式项目设计声音，其中 VR 作品<strong>《Still Waters Run Deep》</strong>的声音入选法国蓬皮杜中心的项目。早期我也与新疆电视台合作创作过原创歌曲。",
     degreeMA: "信息体验设计硕士",
     degreeMADescription: "英国皇家艺术学院，伦敦。",
     degreeMARecognition: "QS 2026 艺术与设计学科全球第 1",
@@ -486,7 +502,7 @@ const languageCopy = {
     degreeArchitectureDescription: "郑州大学，中国。",
     degreeArchitectureRecognition: "国家“双一流”建设高校 · “211工程”重点建设高校",
     contactKicker: "一起打造有回应的体验",
-    contactTitle: "有想一起实现的<br />项目吗？",
+    contactTitle: "Media Lab，<br />请带我<br />上船吧。",
     contactEmailLabel: "邮箱",
     contactLinkedInAction: "查看主页",
     contactSoundCloudAction: "收听我的作品",
@@ -495,7 +511,7 @@ const languageCopy = {
     contactMomentsTitle: "伙伴与片刻",
     contactMomentsPending: "团队合照待补充",
     contactMomentPlaceholder: "照片与日期待补充",
-    availability: "接受精选合作与新的职业机会。",
+    availability: "我通过人机交互与人工智能探索音乐创作和交互环境。",
     footerPractice: "产品 / 体验 / 声音设计",
   },
 };
